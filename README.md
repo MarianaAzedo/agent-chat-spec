@@ -1,54 +1,44 @@
-# React + TypeScript + Vite
+# Lumen Energy assistant chat — spec as code
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A spec-as-code for an AI assistant chat: instead of static mockups and a written spec, every state, wording rule and accessibility requirement is a working React component you can open, click and read the source of. It's built on a fictional brand, Lumen Energy, and rebuilds patterns I designed for the Salesforce Agentforce sales and service agents at Bord Gáis Energy. I designed and built it with AI coding tools, as a test of that workflow. The constraints are real; the brand, data and copy are not.
 
-Currently, two official plugins are available:
+**Live Storybook:** https://marianaazedo.github.io/agent-chat-spec/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Start with **Introduction** and **Decisions** in the sidebar, then try **Chat / Flow / Try it yourself**. The toolbar's **Theme** menu switches between light and dark.
 
-## Expanding the ESLint configuration
+## Run it locally
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+You need [Node.js](https://nodejs.org/) 20 or later.
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run storybook
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Storybook opens at http://localhost:6006.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+To build the static site (the same build that's published):
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+npm run build-storybook
 ```
+
+The output goes to `storybook-static/`.
+
+## Stack
+
+- React 19 and TypeScript, built with Vite
+- Storybook 8 with the Docs, Interactions and Accessibility (axe) add-ons
+- Plain CSS with design tokens (`src/tokens.css`), light and dark themes, WCAG 2.2 AA contrast
+- lucide-react icons; Familjen Grotesk, Atkinson Hyperlegible and IBM Plex Mono from Google Fonts
+- GitHub Actions deploys Storybook to GitHub Pages on every push to `main`
+
+## Where things are
+
+| Path | What it is |
+| --- | --- |
+| `src/tokens.css` | Design tokens: the only source of colours, type, spacing and radius |
+| `src/components/` | The chat components, each with its CSS and stories |
+| `src/docs/` | The Introduction and Decisions pages |
+| `src/demo/` | Demo only: a scripted fake agent and a fictional website for the stories |
+| `.github/workflows/storybook.yml` | Build and deploy to GitHub Pages |
