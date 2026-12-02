@@ -17,11 +17,11 @@ export type ChatItem =
 /* ------------------------------------------------------------------ */
 
 export const ANNOUNCE = {
-  typing: 'Lumen assistant is typing.',
+  typing: (assistant: string) => `${assistant} is typing.`,
   stopped: 'Response stopped.',
   failed: 'Message not sent.',
   agentError: 'Something went wrong on our side. You can try again or contact us.',
-  agentSaid: (text: string) => `Lumen assistant said: ${text}`,
+  agentSaid: (assistant: string, text: string) => `${assistant} said: ${text}`,
 };
 
 /**
@@ -29,7 +29,7 @@ export const ANNOUNCE = {
  * Only state changes are announced. Streaming text updates are ignored
  * until the message finishes, so screen readers never read word by word.
  */
-export function getAnnouncements(prev: ChatItem[], next: ChatItem[]): string[] {
+export function getAnnouncements(prev: ChatItem[], next: ChatItem[], assistant = 'Lumen assistant'): string[] {
   const before = new Map(prev.map((item) => [item.id, item]));
   const out: string[] = [];
 
@@ -38,7 +38,7 @@ export function getAnnouncements(prev: ChatItem[], next: ChatItem[]): string[] {
 
     switch (item.type) {
       case 'typing':
-        if (!old) out.push(ANNOUNCE.typing);
+        if (!old) out.push(ANNOUNCE.typing(assistant));
         break;
 
       case 'agent-error':
@@ -46,7 +46,7 @@ export function getAnnouncements(prev: ChatItem[], next: ChatItem[]): string[] {
         break;
 
       case 'case-handoff':
-        if (!old) out.push(ANNOUNCE.agentSaid(caseHandoffText(item.caseNumber, item.email)));
+        if (!old) out.push(ANNOUNCE.agentSaid(assistant, caseHandoffText(item.caseNumber, item.email)));
         break;
 
       case 'message': {
@@ -61,7 +61,7 @@ export function getAnnouncements(prev: ChatItem[], next: ChatItem[]): string[] {
           if (wasStreaming) out.push(ANNOUNCE.stopped);
           break;
         }
-        if (!old || wasStreaming) out.push(ANNOUNCE.agentSaid(item.text));
+        if (!old || wasStreaming) out.push(ANNOUNCE.agentSaid(assistant, item.text));
         break;
       }
     }

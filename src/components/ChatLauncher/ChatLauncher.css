@@ -1,0 +1,40 @@
+/* ChatLauncher — uses only tokens from src/tokens.css. */
+
+/* White on navy 16.52:1 */
+.lumen-launcher {
+  position: fixed;
+  right: var(--lumen-space-6);
+  bottom: var(--lumen-space-6);
+  z-index: var(--lumen-z-floating);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lumen-space-2);
+  height: var(--lumen-space-12);
+  padding: 0 var(--lumen-space-5);
+  font-family: var(--lumen-font-family);
+  font-size: var(--lumen-font-size-md);
+  font-weight: var(--lumen-font-weight-bold);
+  color: var(--lumen-color-on-brand-navy);
+  background: var(--lumen-color-brand-navy);
+  border: 0;
+  border-radius: var(--lumen-radius-pill);
+  box-shadow: var(--lumen-shadow-raised);
+  cursor: pointer;
+}
+
+.lumen-launcher[hidden] {
+  display: none;
+}
+
+/* Navy ring with a gap, visible against the page */
+.lumen-launcher:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline-offset: var(--lumen-border-width-thick);
+}
+
+@media (max-width: 640px) {
+  .lumen-launcher {
+    right: var(--lumen-space-4);
+    bottom: var(--lumen-space-4);
+  }
+}

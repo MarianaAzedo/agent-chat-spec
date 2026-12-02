@@ -1,0 +1,152 @@
+/* EntryMenu — uses only tokens from src/tokens.css. */
+
+/* Reset the browser's default <dialog> box */
+.lumen-entry {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-border);
+  background: var(--lumen-color-surface);
+  color: var(--lumen-color-text);
+  font-family: var(--lumen-font-family);
+  box-shadow: var(--lumen-shadow-overlay);
+
+  /* Desktop: small popover just above the launcher (48px + gap) */
+  position: fixed;
+  inset: auto var(--lumen-space-6) calc(var(--lumen-space-6) + var(--lumen-space-12) + var(--lumen-space-3)) auto;
+  width: min(360px, calc(100vw - 2 * var(--lumen-space-6)));
+  border-radius: var(--lumen-radius-xl);
+}
+
+/* Desktop: no dimming, it's a popover */
+.lumen-entry::backdrop {
+  background: transparent;
+}
+
+.lumen-entry__inner {
+  display: grid;
+  gap: var(--lumen-space-4);
+  padding: var(--lumen-space-5);
+}
+
+.lumen-entry__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lumen-space-3);
+  margin-right: calc(-1 * var(--lumen-space-2)); /* optically align the close button */
+  margin-top: calc(-1 * var(--lumen-space-1));
+}
+
+.lumen-entry__title {
+  margin: 0;
+  font-size: var(--lumen-font-size-xl);
+  line-height: var(--lumen-line-height-tight);
+}
+
+.lumen-entry__subtitle {
+  margin: var(--lumen-space-1) 0 0;
+  font-size: var(--lumen-font-size-sm);
+  line-height: var(--lumen-line-height-normal);
+  color: var(--lumen-color-muted);
+}
+
+.lumen-entry__options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--lumen-space-3);
+}
+
+/* Each option: icon + title + one-line description */
+.lumen-entry__option {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lumen-space-3);
+  padding: var(--lumen-space-3) var(--lumen-space-4);
+  font: inherit;
+  text-align: start;
+  color: var(--lumen-color-text);
+  background: var(--lumen-color-surface);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-border); /* 3.26:1 */
+  border-radius: var(--lumen-radius-lg);
+  cursor: pointer;
+}
+
+.lumen-entry__option:hover {
+  border-color: var(--lumen-color-text);
+}
+
+.lumen-entry__option:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline-offset: var(--lumen-border-width-thick);
+}
+
+/* Icon tile in the assistant's own colour */
+.lumen-entry__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--lumen-space-10);
+  height: var(--lumen-space-10);
+  border-radius: var(--lumen-radius-md);
+  font-size: var(--lumen-font-size-md);
+}
+
+.lumen-entry__option--sales .lumen-entry__icon {
+  background: var(--lumen-color-assistant-sales);
+  color: var(--lumen-color-on-assistant-sales);
+}
+
+.lumen-entry__option--support .lumen-entry__icon {
+  background: var(--lumen-color-assistant-support);
+  color: var(--lumen-color-on-assistant-support);
+}
+
+.lumen-entry__text {
+  display: grid;
+  gap: var(--lumen-space-1);
+  min-width: 0;
+}
+
+.lumen-entry__option-title {
+  font-size: var(--lumen-font-size-md);
+  font-weight: var(--lumen-font-weight-bold);
+  line-height: var(--lumen-line-height-tight);
+}
+
+.lumen-entry__option-desc {
+  font-size: var(--lumen-font-size-sm);
+  line-height: var(--lumen-line-height-normal);
+  color: var(--lumen-color-muted);
+}
+
+.lumen-entry__note {
+  margin: 0;
+  font-size: var(--lumen-font-size-xs);
+  line-height: var(--lumen-line-height-normal);
+  color: var(--lumen-color-muted);
+}
+
+/* Mobile: bottom sheet across the full width, page dimmed behind */
+@media (max-width: 640px) {
+  .lumen-entry {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 85dvh;
+    overflow-y: auto;
+    border-width: 0;
+    border-radius: var(--lumen-radius-xl) var(--lumen-radius-xl) 0 0;
+  }
+
+  .lumen-entry::backdrop {
+    background: var(--lumen-color-scrim);
+  }
+
+  .lumen-entry__inner {
+    padding-bottom: calc(var(--lumen-space-5) + env(safe-area-inset-bottom));
+  }
+}

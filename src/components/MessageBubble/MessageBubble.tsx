@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { AgentAvatar } from './AgentAvatar';
+import { useAssistant } from '../assistant/assistantContext';
 import '../shared/shared.css';
 import './MessageBubble.css';
 
@@ -37,10 +38,6 @@ type AgentProps = BaseProps & {
 
 export type MessageBubbleProps = CustomerProps | AgentProps;
 
-const authorLabel = {
-  customer: 'You said:',
-  agent: 'Lumen assistant said:',
-} as const;
 
 const statusLabel: Record<Exclude<MessageStatus, 'failed'>, string> = {
   sending: 'Sending…',
@@ -66,6 +63,8 @@ export function MessageBubble(props: MessageBubbleProps) {
   const streaming = isAgent ? props.streaming : false;
   const stopped = isAgent ? props.stopped && !props.streaming : false;
   const errorId = useId();
+  const assistant = useAssistant();
+  const authorLabel = isAgent ? `${assistant.name} said:` : 'You said:';
 
   const time = timestamp ? formatTime(timestamp) : null;
   const statusText = status && status !== 'failed' ? statusLabel[status] : stopped ? 'Stopped' : null;
@@ -77,7 +76,7 @@ export function MessageBubble(props: MessageBubbleProps) {
       <div className="lumen-msg__body">
         {/* aria-busy tells assistive tech this text is still changing */}
         <div className="lumen-msg__bubble" aria-busy={streaming || undefined}>
-          <span className="lumen-visually-hidden">{authorLabel[author]} </span>
+          <span className="lumen-visually-hidden">{authorLabel} </span>
           {children}
         </div>
 

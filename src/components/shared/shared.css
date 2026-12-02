@@ -60,6 +60,36 @@
   border-radius: var(--lumen-radius-md);
 }
 
+/* ---------- Icon button (Close) ----------
+ * Takes the colour of its surroundings, so the same button works on the
+ * white menu, the amber Plans header and the navy Support header.
+ * The focus ring uses currentColor for the same reason.
+ */
+
+.lumen-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--lumen-space-10);   /* 40px: comfortable touch target */
+  height: var(--lumen-space-10);
+  flex: none;
+  padding: 0;
+  font-size: var(--lumen-font-size-md);
+  color: inherit;
+  background: transparent;
+  border: var(--lumen-border-width-thin) solid transparent;
+  border-radius: var(--lumen-radius-md);
+  cursor: pointer;
+}
+
+.lumen-icon-button:hover {
+  border-color: currentColor;
+}
+
+.lumen-icon-button:focus-visible {
+  outline: var(--lumen-border-width-thick) solid currentColor;
+  outline-offset: var(--lumen-border-width-thick);
+}
+
 /* ---------- Screen-reader-only text ---------- */
 
 .lumen-visually-hidden {

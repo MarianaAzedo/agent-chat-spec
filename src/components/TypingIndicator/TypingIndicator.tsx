@@ -1,4 +1,5 @@
 import { AgentAvatar } from '../MessageBubble/AgentAvatar';
+import { useAssistant } from '../assistant/assistantContext';
 import '../MessageBubble/MessageBubble.css';
 import './TypingIndicator.css';
 
@@ -8,6 +9,7 @@ import './TypingIndicator.css';
  * MessageList's live region announces it once, so this element is not a live region itself.
  */
 export function TypingIndicator() {
+  const assistant = useAssistant();
   return (
     <li className="lumen-msg lumen-msg--agent">
       <AgentAvatar />
@@ -19,7 +21,7 @@ export function TypingIndicator() {
             <span />
           </span>
           {/* Hidden visually by default; shown as text when reduced motion is on */}
-          <span className="lumen-typing__label">Lumen assistant is typing</span>
+          <span className="lumen-typing__label">{assistant.name} is typing</span>
         </div>
       </div>
     </li>

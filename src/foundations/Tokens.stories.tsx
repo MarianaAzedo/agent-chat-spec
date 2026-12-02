@@ -27,6 +27,8 @@ const colors: ColorToken[] = [
   { name: 'Border', variable: '--lumen-color-border', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 3, usage: 'Input and card outlines (non-text, 3:1)' },
   { name: 'Success', variable: '--lumen-color-success', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 4.5, usage: 'Success text on surface, or fill with white text' },
   { name: 'Error', variable: '--lumen-color-error', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 4.5, usage: 'Error text on surface, or fill with white text' },
+  { name: 'Assistant: Lumen Plans', variable: '--lumen-color-assistant-sales', pairedWith: '--lumen-color-on-assistant-sales', role: 'background', minimum: 4.5, usage: 'Sales assistant header and avatar (alias of Accent)' },
+  { name: 'Assistant: Lumen Support', variable: '--lumen-color-assistant-support', pairedWith: '--lumen-color-on-assistant-support', role: 'background', minimum: 4.5, usage: 'Support assistant header and avatar (alias of Brand navy)' },
 ];
 
 const typeScale = [

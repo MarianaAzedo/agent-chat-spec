@@ -1,0 +1,111 @@
+/* ChatWindow — uses only tokens from src/tokens.css. */
+
+/* Desktop: floating panel bottom right (the launcher is hidden while it's open) */
+.lumen-chat-window {
+  position: fixed;
+  inset: auto var(--lumen-space-6) var(--lumen-space-6) auto;
+  z-index: var(--lumen-z-floating);
+  width: min(400px, calc(100vw - 2 * var(--lumen-space-6)));
+  height: min(640px, calc(100dvh - 2 * var(--lumen-space-6)));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-border);
+  border-radius: var(--lumen-radius-xl);
+  background: var(--lumen-color-surface);
+  color: var(--lumen-color-text);
+  font-family: var(--lumen-font-family);
+  box-shadow: var(--lumen-shadow-overlay);
+}
+
+.lumen-chat-window__frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---------- Header in the assistant's own colour ---------- */
+
+.lumen-chat-header {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-3);
+  padding: var(--lumen-space-3) var(--lumen-space-3) var(--lumen-space-3) var(--lumen-space-4);
+  flex: none;
+}
+
+/* Lumen Plans: navy on amber 9.17:1 */
+.lumen-chat-window--sales .lumen-chat-header {
+  background: var(--lumen-color-assistant-sales);
+  color: var(--lumen-color-on-assistant-sales);
+}
+
+/* Lumen Support: white on navy 16.52:1 */
+.lumen-chat-window--support .lumen-chat-header {
+  background: var(--lumen-color-assistant-support);
+  color: var(--lumen-color-on-assistant-support);
+}
+
+.lumen-chat-header__icon {
+  font-size: var(--lumen-font-size-xl);
+  display: grid;
+  place-items: center;
+}
+
+.lumen-chat-header__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lumen-chat-header__name {
+  margin: 0;
+  font-size: var(--lumen-font-size-lg);
+  line-height: var(--lumen-line-height-tight);
+}
+
+.lumen-chat-header__tagline {
+  margin: 0;
+  font-size: var(--lumen-font-size-sm);
+  line-height: var(--lumen-line-height-normal);
+}
+
+/* ---------- Body + footer ---------- */
+
+.lumen-chat-window__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Ring drawn inside the edge so it isn't clipped */
+.lumen-chat-window__scroll:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline-offset: calc(-1 * var(--lumen-border-width-thick));
+}
+
+.lumen-chat-window__footer {
+  flex: none;
+  padding: var(--lumen-space-3);
+  border-top: var(--lumen-border-width-thin) solid var(--lumen-color-border);
+}
+
+/* Mobile: full screen */
+@media (max-width: 640px) {
+  .lumen-chat-window {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .lumen-chat-window::backdrop {
+    background: var(--lumen-color-scrim);
+  }
+
+  .lumen-chat-window__footer {
+    padding-bottom: calc(var(--lumen-space-3) + env(safe-area-inset-bottom));
+  }
+}

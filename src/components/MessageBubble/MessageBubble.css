@@ -83,6 +83,17 @@
   line-height: 1;
 }
 
+/* Lumen Plans: navy icon on amber 9.17:1. (Support and default use the navy above.) */
+.lumen-msg__avatar--sales {
+  background: var(--lumen-color-assistant-sales);
+  color: var(--lumen-color-on-assistant-sales);
+}
+
+.lumen-msg__avatar--support {
+  background: var(--lumen-color-assistant-support);
+  color: var(--lumen-color-on-assistant-support);
+}
+
 /* ---------- Meta (timestamp + status) ---------- */
 
 .lumen-msg__meta {

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { MessageBubble } from '../MessageBubble';
 import { TypingIndicator } from '../TypingIndicator/TypingIndicator';
 import { AgentError } from '../AgentError/AgentError';
 import { CaseHandoff } from '../CaseHandoff/CaseHandoff';
 import { getAnnouncements, type ChatItem } from './announcements';
 import { AnnounceContext } from './announceContext';
+import { useAssistant } from '../assistant/assistantContext';
 import '../shared/shared.css';
 import './MessageList.css';
 
@@ -19,7 +20,11 @@ export type MessageListProps = {
   onTryAgain?: (id: string) => void;
   /** Called with each text sent to the live region (useful for tests and demos) */
   onAnnounce?: (text: string) => void;
+  /** Gives the parent `announce(text)`, so it can use this list's live region too */
+  ref?: Ref<MessageListHandle>;
 };
+
+export type MessageListHandle = { announce: (text: string) => void };
 
 /* ------------------------------------------------------------------ */
 /* Component                                                           */
@@ -27,13 +32,15 @@ export type MessageListProps = {
 
 export function MessageList({
   items,
-  label = 'Conversation with Lumen assistant',
+  label,
   contactHref = '/contact',
   onRetry,
   onStop,
   onTryAgain,
   onAnnounce,
+  ref,
 }: MessageListProps) {
+  const assistant = useAssistant();
   const [announcement, setAnnouncement] = useState('');
   const prevItems = useRef(items); // starting history is not announced
   const queue = useRef<string[]>([]);
@@ -61,17 +68,19 @@ export function MessageList({
   }, []);
 
   useEffect(() => {
-    const texts = getAnnouncements(prevItems.current, items);
+    const texts = getAnnouncements(prevItems.current, items, assistant.name);
     prevItems.current = items;
     announce(...texts);
-  }, [items, announce]);
+  }, [items, announce, assistant.name]);
+
+  useImperativeHandle(ref, () => ({ announce: (text: string) => announce(text) }), [announce]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return (
     <AnnounceContext.Provider value={announce}>
     <div className="lumen-message-list-root">
-      <ul className="lumen-message-list" aria-label={label}>
+      <ul className="lumen-message-list" aria-label={label ?? `Conversation with ${assistant.name}`}>
         {items.map((item) => {
           switch (item.type) {
             case 'typing':

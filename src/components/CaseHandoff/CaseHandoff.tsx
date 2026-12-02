@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AgentAvatar } from '../MessageBubble/AgentAvatar';
 import { useAnnounce } from '../MessageList/announceContext';
+import { useAssistant } from '../assistant/assistantContext';
 import { CASE_COPY } from './content';
 import '../MessageBubble/MessageBubble.css';
 import '../shared/shared.css';
@@ -21,6 +22,7 @@ export type CaseHandoffProps = {
  */
 export function CaseHandoff({ caseNumber, email, timestamp }: CaseHandoffProps) {
   const announce = useAnnounce();
+  const assistant = useAssistant();
   const [copied, setCopied] = useState(false);
   const numberRef = useRef<HTMLElement>(null);
   const resetTimer = useRef<number | undefined>(undefined);
@@ -52,7 +54,7 @@ export function CaseHandoff({ caseNumber, email, timestamp }: CaseHandoffProps) 
       <AgentAvatar />
       <div className="lumen-msg__body">
         <div className="lumen-msg__bubble lumen-case">
-          <span className="lumen-visually-hidden">Lumen assistant said: </span>
+          <span className="lumen-visually-hidden">{assistant.name} said: </span>
           <p>{CASE_COPY.opened}</p>
 
           <div className="lumen-case__number">

@@ -1,0 +1,79 @@
+/* MessageInput — uses only tokens from src/tokens.css. */
+
+.lumen-input {
+  display: grid;
+  gap: var(--lumen-space-2);
+  font-family: var(--lumen-font-family);
+}
+
+.lumen-input__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--lumen-space-2);
+}
+
+.lumen-input__field {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box; /* height includes padding and border, for the auto-grow maths */
+  resize: none;
+  font: inherit;
+  font-size: var(--lumen-font-size-md); /* 16px also stops iOS zooming in on focus */
+  line-height: var(--lumen-line-height-normal);
+  padding: var(--lumen-space-2) var(--lumen-space-3);
+  color: var(--lumen-color-text);
+  background: var(--lumen-color-surface);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-border); /* 3.26:1 */
+  border-radius: var(--lumen-radius-lg);
+  /* Grows up to 5 lines, then scrolls */
+  max-height: calc(var(--lumen-font-size-md) * var(--lumen-line-height-normal) * 5 + 2 * var(--lumen-space-2) + 2 * var(--lumen-border-width-thin));
+  overflow-y: auto;
+}
+
+/* Placeholder: muted 5.89:1 (browser default grey often fails contrast) */
+.lumen-input__field::placeholder {
+  color: var(--lumen-color-muted);
+  opacity: 1;
+}
+
+.lumen-input__field:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline-offset: 0;
+  border-color: var(--lumen-color-brand-navy);
+}
+
+/* Send: white icon on navy 16.52:1, 40px target */
+.lumen-input__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--lumen-space-10);
+  height: var(--lumen-space-10);
+  padding: 0;
+  font-size: var(--lumen-font-size-md);
+  color: var(--lumen-color-on-brand-navy);
+  background: var(--lumen-color-brand-navy);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-brand-navy);
+  border-radius: var(--lumen-radius-pill);
+  cursor: pointer;
+}
+
+/* Waiting / empty: outlined, muted icon. Still focusable so it can explain itself. */
+.lumen-input__send[aria-disabled='true'] {
+  color: var(--lumen-color-muted);
+  background: var(--lumen-color-surface);
+  border-color: var(--lumen-color-border);
+  cursor: not-allowed;
+}
+
+.lumen-input__send:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline-offset: var(--lumen-border-width-thick);
+}
+
+.lumen-input__hint {
+  margin: 0;
+  font-size: var(--lumen-font-size-xs);
+  line-height: var(--lumen-line-height-normal);
+  color: var(--lumen-color-muted);
+}

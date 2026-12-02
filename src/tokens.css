@@ -33,6 +33,15 @@
   --lumen-color-error: #c0262d;   /* 5.90:1 */
   --lumen-color-on-status: #ffffff;
 
+  /* Assistants: each chat assistant has its own colour (aliases of brand colours) */
+  --lumen-color-assistant-sales: var(--lumen-color-accent);           /* Lumen Plans: navy on amber 9.17:1 */
+  --lumen-color-on-assistant-sales: var(--lumen-color-on-accent);
+  --lumen-color-assistant-support: var(--lumen-color-brand-navy);     /* Lumen Support: white on navy 16.52:1 */
+  --lumen-color-on-assistant-support: var(--lumen-color-on-brand-navy);
+
+  /* Scrim behind mobile sheets (brand navy at 50%) */
+  --lumen-color-scrim: rgb(11 31 58 / 0.5);
+
   /* ---------- Typography ---------- */
 
   --lumen-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -80,4 +89,10 @@
 
   --lumen-border-width-thin: 1px;  /* outlines, dividers */
   --lumen-border-width-thick: 2px; /* focus rings, emphasis */
+
+  /* ---------- Elevation ---------- */
+
+  --lumen-shadow-raised: 0 2px 8px rgb(11 31 58 / 0.16);   /* launcher */
+  --lumen-shadow-overlay: 0 12px 32px rgb(11 31 58 / 0.24); /* menu, chat window */
+  --lumen-z-floating: 1000;                                 /* launcher + desktop chat window */
 }
