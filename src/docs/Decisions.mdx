@@ -20,7 +20,7 @@ import { Meta } from '@storybook/blocks';
 
 Short records of why the chat works the way it does: the decision, why, what it costs, and where it came from.
 
-Entries 1 to 7 come from real constraints in my work on production sales and service agents. Entries 8 to 16 were made for this project.
+Entries 1 to 7 and 17 come from real constraints in my work on production sales and service agents. Entries 8 to 16 were made for this project.
 
 ---
 
@@ -213,3 +213,17 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 **Trade-off:** One extra step for the customer.
 
 **Origin:** In the real product, the legacy assistant couldn't be changed, so customers had to close the chat and choose again in the entry menu. This is the version I'd design without that constraint.
+
+---
+
+## 17. Verify first, then act
+
+**Decision:** Account journeys always start with verification and account selection, then return to the journey.
+
+**Why:** Showing a balance or accepting a reading before verifying the customer would expose personal data and let anyone act on an account.
+
+**Trade-off:** An extra step before the answer, so the verification has to be short and remembered for the rest of the conversation.
+
+**Origin:** In the real product, every account journey starts with the same login and account-selection step.
+
+**Note:** Simplified out of this demo; see [What this demo simplifies](?path=/docs/introduction--docs) in the Introduction.
