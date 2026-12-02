@@ -11,11 +11,11 @@ import type { ChatItem } from './announcements';
 const greeting: ChatItem = { id: 'a1', type: 'message', author: 'agent', text: "Hi, I'm the Lumen assistant. How can I help today?", timestamp: '10:41' };
 const billQuestion: ChatItem = { id: 'c1', type: 'message', author: 'customer', text: 'My bill this month looks higher than usual.', timestamp: '10:42', status: 'sent' };
 const BILL_ANSWER =
-  'I can see your usage went up 18% in November, mostly in the evenings. Moving to our off-peak plan would save about £12 a month. Want me to walk you through it?';
+  'I can see your usage went up 18% in November, mostly in the evenings. Moving to our off-peak plan would save about €12 a month. Want me to walk you through it?';
 const CLARIFYING =
   'I can help with that. Do you want to change your plan, or get help with a bill? You can type your answer in your own words.';
 const DOUBLE_CHARGE_ANSWER =
-  'I can see two payments of £84.20 on 3 November. I can’t refund payments in this chat, so I’ll open a case for our billing team to look into it.';
+  'I can see two payments of €84.20 on 3 November. I can’t refund payments in this chat, so I’ll open a case for our billing team to look into it.';
 const CASE: ChatItem = { id: 'k1', type: 'case-handoff', caseNumber: '00482913', email: 'alex@example.com' };
 
 const column: CSSProperties = {

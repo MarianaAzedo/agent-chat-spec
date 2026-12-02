@@ -8,9 +8,9 @@ import '../components/shared/shared.css';
 import './SampleSite.css';
 
 const PLANS = [
-  { name: 'Fixed Saver', price: '£68', line: 'One price per unit for 12 months. No surprises.' },
-  { name: 'Smart Flex', price: '£74', line: 'Cheaper rates at night, with a smart meter.' },
-  { name: 'Green 100', price: '£81', line: '100% renewable electricity, from wind and solar.' },
+  { name: 'Fixed Saver', price: '€68', line: 'One price per unit for 12 months. No surprises.' },
+  { name: 'Smart Flex', price: '€74', line: 'Cheaper rates at night, with a smart meter.' },
+  { name: 'Green 100', price: '€81', line: '100% renewable electricity, from wind and solar.' },
 ];
 
 /** The sample page. Put the chat (launcher, window) inside as children. */
