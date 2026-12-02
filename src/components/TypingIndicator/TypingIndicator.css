@@ -1,0 +1,75 @@
+/* TypingIndicator — uses only tokens from src/tokens.css. */
+
+.lumen-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lumen-space-2);
+  white-space: nowrap;
+}
+
+.lumen-typing__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lumen-space-1);
+  height: var(--lumen-space-6); /* same height as one line of body text */
+}
+
+/* Dots: muted on surface 5.89:1 (non-text needs 3:1) */
+.lumen-typing__dots > span {
+  width: var(--lumen-space-2);
+  height: var(--lumen-space-2);
+  border-radius: var(--lumen-radius-pill);
+  background: var(--lumen-color-muted);
+  animation: lumen-typing-bounce 1.2s ease-in-out infinite;
+}
+
+.lumen-typing__dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.lumen-typing__dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes lumen-typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(calc(-1 * var(--lumen-space-1)));
+  }
+}
+
+/* Screen-reader-only by default */
+.lumen-typing__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/*
+ * Reduced motion: stop the bouncing and show the words instead,
+ * so the state is still clear without movement.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .lumen-typing__dots > span {
+    animation: none;
+  }
+
+  .lumen-typing__label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    font-size: var(--lumen-font-size-sm);
+    color: var(--lumen-color-muted);
+  }
+}

@@ -1,20 +1,11 @@
 /*
  * MessageBubble — uses only tokens from src/tokens.css.
+ * Bubbles are <li> elements; render them inside MessageList (or another <ul>).
+ * Buttons and screen-reader text come from ../shared/shared.css.
  *
- * Bubbles are <li> elements, so render them inside a list:
- *   <ul className="lumen-message-list"> … </ul>
+ * The "agent row" classes here (.lumen-msg--agent, __avatar, __body, __bubble)
+ * are reused by TypingIndicator and AgentError so all assistant output lines up.
  */
-
-.lumen-message-list {
-  list-style: none;
-  margin: 0;
-  padding: var(--lumen-space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--lumen-space-4);
-  background: var(--lumen-color-surface);
-  font-family: var(--lumen-font-family);
-}
 
 /* ---------- Row ---------- */
 
@@ -33,7 +24,7 @@
   justify-content: flex-start;
 }
 
-/* Column holding bubble + meta + error. Max 75% of the chat column. */
+/* Column holding bubble + meta + actions. Max 75% of the chat column. */
 .lumen-msg__body {
   display: flex;
   flex-direction: column;
@@ -102,6 +93,13 @@
   color: var(--lumen-color-muted);
 }
 
+/* ---------- Actions row (Stop) ---------- */
+
+.lumen-msg__actions {
+  display: flex;
+  gap: var(--lumen-space-2);
+}
+
 /* ---------- Failed ---------- */
 
 .lumen-msg__error {
@@ -113,40 +111,4 @@
   font-size: var(--lumen-font-size-sm);
   line-height: var(--lumen-line-height-normal);
   color: var(--lumen-color-error);
-}
-
-.lumen-msg__retry {
-  font: inherit;
-  font-weight: var(--lumen-font-weight-bold);
-  color: var(--lumen-color-error);
-  background: var(--lumen-color-surface);
-  border: var(--lumen-border-width-thin) solid var(--lumen-color-error);
-  border-radius: var(--lumen-radius-md);
-  padding: var(--lumen-space-1) var(--lumen-space-3); /* ≥24px tall: WCAG 2.2 target size */
-  cursor: pointer;
-}
-
-.lumen-msg__retry:hover {
-  background: var(--lumen-color-error);
-  color: var(--lumen-color-on-status);
-}
-
-/* Visible focus ring for keyboard users only. Navy on white: 16.52:1 */
-.lumen-msg__retry:focus-visible {
-  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
-  outline-offset: var(--lumen-border-width-thick);
-}
-
-/* ---------- Screen-reader-only text ---------- */
-
-.lumen-visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
 }

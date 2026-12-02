@@ -1,0 +1,75 @@
+/* Shared chat styles. Uses only tokens from src/tokens.css. */
+
+/* ---------- Action buttons (Retry, Stop, Try again) ---------- */
+
+.lumen-action {
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: var(--lumen-font-size-sm);
+  font-weight: var(--lumen-font-weight-bold);
+  line-height: var(--lumen-line-height-normal);
+  padding: var(--lumen-space-1) var(--lumen-space-3); /* ≥24px tall: WCAG 2.2 target size */
+  border: var(--lumen-border-width-thin) solid;
+  border-radius: var(--lumen-radius-md);
+  background: var(--lumen-color-surface);
+  cursor: pointer;
+}
+
+/* Neutral: text 15.63:1, outline 3.26:1 on surface */
+.lumen-action--neutral {
+  color: var(--lumen-color-text);
+  border-color: var(--lumen-color-border);
+}
+
+.lumen-action--neutral:hover {
+  border-color: var(--lumen-color-text);
+}
+
+/* Danger: 5.90:1 on surface; inverted on hover, white on error 5.90:1 */
+.lumen-action--danger {
+  color: var(--lumen-color-error);
+  border-color: var(--lumen-color-error);
+}
+
+.lumen-action--danger:hover {
+  background: var(--lumen-color-error);
+  color: var(--lumen-color-on-status);
+}
+
+/* ---------- Text link (Contact us) — navy on surface 16.52:1 ---------- */
+
+.lumen-link {
+  font-size: var(--lumen-font-size-sm);
+  font-weight: var(--lumen-font-weight-bold);
+  color: var(--lumen-color-brand-navy);
+  text-decoration: underline;
+  text-underline-offset: var(--lumen-border-width-thick);
+}
+
+/* ---------- Visible focus ring for keyboard users ---------- */
+
+.lumen-action:focus-visible,
+.lumen-link:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline-offset: var(--lumen-border-width-thick);
+  border-radius: var(--lumen-radius-sm);
+}
+
+.lumen-action:focus-visible {
+  border-radius: var(--lumen-radius-md);
+}
+
+/* ---------- Screen-reader-only text ---------- */
+
+.lumen-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

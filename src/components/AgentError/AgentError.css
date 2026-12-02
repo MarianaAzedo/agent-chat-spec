@@ -1,0 +1,48 @@
+/* AgentError — uses only tokens from src/tokens.css. */
+
+/* Overrides the default agent bubble border: error on surface 5.90:1 */
+.lumen-msg--agent .lumen-agent-error {
+  border-color: var(--lumen-color-error);
+  white-space: normal;
+  display: grid;
+  gap: var(--lumen-space-2);
+}
+
+.lumen-agent-error p {
+  margin: 0;
+}
+
+.lumen-agent-error__title {
+  display: flex;
+  align-items: center;
+  gap: var(--lumen-space-2);
+  font-weight: var(--lumen-font-weight-bold);
+  color: var(--lumen-color-error);
+}
+
+/* White on error 5.90:1 */
+.lumen-agent-error__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--lumen-space-5);
+  height: var(--lumen-space-5);
+  border-radius: var(--lumen-radius-pill);
+  background: var(--lumen-color-error);
+  color: var(--lumen-color-on-status);
+  font-size: var(--lumen-font-size-xs);
+  line-height: 1;
+}
+
+.lumen-agent-error__text {
+  font-size: var(--lumen-font-size-sm);
+  color: var(--lumen-color-muted);
+}
+
+.lumen-agent-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lumen-space-4);
+  margin-top: var(--lumen-space-1);
+}

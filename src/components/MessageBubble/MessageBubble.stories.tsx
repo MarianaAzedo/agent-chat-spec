@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from '@storybook/test';
 import type { ComponentType } from 'react';
 import { MessageBubble, type MessageStatus } from './MessageBubble';
+import '../MessageList/MessageList.css'; // list styles for the story wrapper
 
 /*
  * The component's props are a union (status only exists for customers).
@@ -13,15 +14,18 @@ type Args = {
   timestamp?: string;
   status?: MessageStatus;
   onRetry: () => void;
+  streaming?: boolean;
+  stopped?: boolean;
+  onStop: () => void;
 };
 
-function Bubble({ author, children, timestamp, status, onRetry }: Args) {
+function Bubble({ author, children, timestamp, status, onRetry, streaming, stopped, onStop }: Args) {
   return author === 'customer' ? (
     <MessageBubble author="customer" timestamp={timestamp || undefined} status={status} onRetry={onRetry}>
       {children}
     </MessageBubble>
   ) : (
-    <MessageBubble author="agent" timestamp={timestamp || undefined}>
+    <MessageBubble author="agent" timestamp={timestamp || undefined} streaming={streaming} stopped={stopped} onStop={onStop}>
       {children}
     </MessageBubble>
   );
@@ -47,6 +51,9 @@ const meta: Meta<Args> = {
     timestamp: '',
     status: undefined,
     onRetry: fn(),
+    streaming: false,
+    stopped: false,
+    onStop: fn(),
   },
   argTypes: {
     author: { control: 'inline-radio', options: ['customer', 'agent'] },
@@ -60,6 +67,9 @@ const meta: Meta<Args> = {
       if: { arg: 'author', eq: 'customer' },
     },
     onRetry: { description: 'Called when Retry is pressed', if: { arg: 'author', eq: 'customer' } },
+    streaming: { control: 'boolean', description: 'Agent only: reply still arriving, shows Stop', if: { arg: 'author', eq: 'agent' } },
+    stopped: { control: 'boolean', description: 'Agent only: the person stopped the reply', if: { arg: 'author', eq: 'agent' } },
+    onStop: { description: 'Called when Stop is pressed', if: { arg: 'author', eq: 'agent' } },
   },
 };
 export default meta;
@@ -92,6 +102,14 @@ export const Sending: Story = {
 
 export const Failed: Story = {
   args: { status: 'failed', timestamp: '10:43' },
+};
+
+export const Streaming: Story = {
+  args: {
+    author: 'agent',
+    children: 'I can see your usage went up 18% in November, mostly',
+    streaming: true,
+  },
 };
 
 /** Four messages back and forth. The controls apply to the last message. */

@@ -1,4 +1,6 @@
 import { useId, type ReactNode } from 'react';
+import { AgentAvatar } from './AgentAvatar';
+import '../shared/shared.css';
 import './MessageBubble.css';
 
 export type MessageStatus = 'sending' | 'sent' | 'failed';
@@ -16,10 +18,19 @@ type CustomerProps = BaseProps & {
   status?: MessageStatus;
   /** Called when the person presses Retry on a failed message */
   onRetry?: () => void;
+  streaming?: never;
+  stopped?: never;
+  onStop?: never;
 };
 
 type AgentProps = BaseProps & {
   author: 'agent';
+  /** The reply is still arriving word by word. Shows a Stop button. */
+  streaming?: boolean;
+  /** The person stopped the reply before it finished. */
+  stopped?: boolean;
+  /** Called when the person presses Stop while streaming */
+  onStop?: () => void;
   status?: never;
   onRetry?: never;
 };
@@ -45,43 +56,55 @@ function formatTime(timestamp: Date | string) {
 }
 
 /**
- * One chat message. Renders an `<li>`, so place it inside a list
- * (for example `<ul className="lumen-message-list">`).
+ * One chat message. Renders an `<li>`, so place it inside MessageList
+ * (or another `<ul>`).
  */
 export function MessageBubble(props: MessageBubbleProps) {
   const { author, children, timestamp } = props;
-  const status = author === 'customer' ? props.status : undefined;
-  const onRetry = author === 'customer' ? props.onRetry : undefined;
+  const isAgent = author === 'agent';
+  const status = isAgent ? undefined : props.status;
+  const streaming = isAgent ? props.streaming : false;
+  const stopped = isAgent ? props.stopped && !props.streaming : false;
   const errorId = useId();
 
   const time = timestamp ? formatTime(timestamp) : null;
-  const showMeta = time || (status && status !== 'failed');
+  const statusText = status && status !== 'failed' ? statusLabel[status] : stopped ? 'Stopped' : null;
 
   return (
     <li className={`lumen-msg lumen-msg--${author}`}>
-      {author === 'agent' && (
-        <span className="lumen-msg__avatar" aria-hidden="true">
-          L
-        </span>
-      )}
+      {isAgent && <AgentAvatar />}
 
       <div className="lumen-msg__body">
-        <div className="lumen-msg__bubble">
+        {/* aria-busy tells assistive tech this text is still changing */}
+        <div className="lumen-msg__bubble" aria-busy={streaming || undefined}>
           <span className="lumen-visually-hidden">{authorLabel[author]} </span>
           {children}
         </div>
 
-        {showMeta && (
+        {(time || statusText) && (
           <div className="lumen-msg__meta">
             {time && <time dateTime={time.dateTime}>{time.text}</time>}
-            {status && status !== 'failed' && <span>{statusLabel[status]}</span>}
+            {statusText && <span>{statusText}</span>}
+          </div>
+        )}
+
+        {streaming && (
+          <div className="lumen-msg__actions">
+            <button type="button" className="lumen-action lumen-action--neutral" onClick={isAgent ? props.onStop : undefined}>
+              Stop<span className="lumen-visually-hidden"> response</span>
+            </button>
           </div>
         )}
 
         {status === 'failed' && (
           <div className="lumen-msg__error">
             <span id={errorId}>Message not sent.</span>
-            <button type="button" className="lumen-msg__retry" onClick={onRetry} aria-describedby={errorId}>
+            <button
+              type="button"
+              className="lumen-action lumen-action--danger"
+              onClick={isAgent ? undefined : props.onRetry}
+              aria-describedby={errorId}
+            >
               Retry
             </button>
           </div>
