@@ -42,7 +42,7 @@
   border-color: var(--lumen-color-focus);
 }
 
-/* Send: on-primary on primary 17.73 / 15.14, 40px target */
+/* Send, ready: filled. White on ink 17.73 (light) / ink on accent 7.18 (dark). 40px target */
 .lumen-input__send {
   display: grid;
   place-items: center;
@@ -51,14 +51,15 @@
   height: var(--lumen-space-10);
   padding: 0;
   font-size: var(--lumen-font-size-md);
-  color: var(--lumen-color-on-primary);
-  background: var(--lumen-color-primary);
-  border: var(--lumen-border-width-thin) solid var(--lumen-color-primary);
+  color: var(--lumen-color-on-send);
+  background: var(--lumen-color-send);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-send);
   border-radius: var(--lumen-radius-pill);
   cursor: pointer;
 }
 
-/* Waiting / empty: outlined, muted icon (6.05 / 6.63). Still focusable so it can explain itself. */
+/* Empty or waiting: outlined, muted icon (6.05 / 6.63), border-strong 3.43 / 3.56.
+   Still focusable so it can explain itself. */
 .lumen-input__send[aria-disabled='true'] {
   color: var(--lumen-color-muted);
   background: var(--lumen-color-surface);

@@ -32,12 +32,15 @@ const colors: ColorToken[] = [
   { name: 'Border (line)', variable: T('border'), role: 'line', usage: 'Decorative only: dividers, bubble and card edges. No minimum', checks: [] },
   { name: 'Border strong', variable: T('border-strong'), role: 'line', usage: 'Edges that identify a control: the message field, outlined buttons', checks: [{ against: T('paper'), minimum: 3 }, { against: T('surface'), minimum: 3 }] },
   { name: 'Accent', variable: T('accent'), role: 'background', usage: 'Lumen Plans, links underline, focus ring', checks: [{ against: T('on-accent'), minimum: 4.5 }, { against: T('surface'), minimum: 4.5 }] },
-  { name: 'Accent soft', variable: T('accent-soft'), role: 'background', usage: 'Case number block; customer bubble in dark', checks: [{ against: T('on-accent-soft'), minimum: 4.5 }, { against: T('muted'), minimum: 4.5 }] },
+  { name: 'Accent soft', variable: T('accent-soft'), role: 'background', usage: 'Case number block', checks: [{ against: T('on-accent-soft'), minimum: 4.5 }, { against: T('muted'), minimum: 4.5 }] },
   { name: 'Primary', variable: T('primary'), role: 'background', usage: 'Launcher and Send', checks: [{ against: T('on-primary'), minimum: 4.5 }] },
   { name: 'Focus', variable: T('focus'), role: 'foreground', usage: 'Keyboard focus ring (3:1 against what it sits on)', checks: [{ against: T('paper'), minimum: 3 }, { against: T('surface'), minimum: 3 }] },
   { name: 'Customer bubble', variable: T('customer'), role: 'background', usage: 'Messages the customer sends', checks: [{ against: T('on-customer'), minimum: 4.5 }] },
-  { name: 'Assistant: Lumen Plans', variable: T('assistant-sales'), role: 'background', usage: 'Sales header, avatar and menu icon', checks: [{ against: T('on-assistant-sales'), minimum: 4.5 }] },
-  { name: 'Assistant: Lumen Support', variable: T('assistant-support'), role: 'background', usage: 'Support header, avatar and menu icon', checks: [{ against: T('on-assistant-support'), minimum: 4.5 }] },
+  { name: 'Send (ready)', variable: T('send'), role: 'background', usage: 'Send when there is text to send. Outlined otherwise', checks: [{ against: T('on-send'), minimum: 4.5 }, { against: T('surface'), minimum: 3 }] },
+  { name: 'Assistant: Lumen Plans', variable: T('assistant-sales'), role: 'background', usage: 'Avatar, menu tile, dark header top line', checks: [{ against: T('on-assistant-sales'), minimum: 4.5 }] },
+  { name: 'Assistant: Lumen Support', variable: T('assistant-support'), role: 'background', usage: 'Avatar, menu tile, dark header top line', checks: [{ against: T('on-assistant-support'), minimum: 4.5 }] },
+  { name: 'Header: Lumen Plans', variable: T('header-sales'), role: 'background', usage: 'Window header. Light: accent fill. Dark: surface', checks: [{ against: T('on-header-sales'), minimum: 4.5 }, { against: T('header-icon-sales'), minimum: 3 }] },
+  { name: 'Header: Lumen Support', variable: T('header-support'), role: 'background', usage: 'Window header. Light: ink fill. Dark: surface', checks: [{ against: T('on-header-support'), minimum: 4.5 }, { against: T('header-icon-support'), minimum: 3 }] },
   { name: 'Success', variable: T('success'), role: 'foreground', usage: 'Success text, or fill with on-status text', checks: [{ against: T('surface'), minimum: 4.5 }, { against: T('on-status'), minimum: 4.5 }] },
   { name: 'Error', variable: T('error'), role: 'foreground', usage: 'Error text, or fill with on-status text', checks: [{ against: T('paper'), minimum: 4.5 }, { against: T('surface'), minimum: 4.5 }, { against: T('on-status'), minimum: 4.5 }] },
 ];
@@ -299,7 +302,7 @@ function TokensPage() {
           ))}
           <div style={{ display: 'grid', gap: 'var(--lumen-space-3)', width: 180 }}>
             <div style={{ height: 72, background: 'var(--lumen-color-surface)', borderRadius: 'var(--lumen-radius-lg)', boxShadow: 'var(--lumen-shadow-floating)', border: '1px solid var(--lumen-color-border)' }} aria-hidden />
-            <Label name="Floating shadow" variable="--lumen-shadow-floating" note="Launcher, window and popover only" />
+            <Label name="Floating shadow" variable="--lumen-shadow-floating" note="Launcher, window, popover and sheet. Stronger in dark" />
           </div>
         </div>
       </div>

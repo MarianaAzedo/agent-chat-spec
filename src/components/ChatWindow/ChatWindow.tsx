@@ -61,7 +61,8 @@ export function ChatWindow({ assistant: assistantId, items, onSend, onClose, onS
     <dialog ref={dialogRef} className={`lumen-chat-window lumen-chat-window--${assistant.id}`} aria-labelledby={titleId}>
       <AssistantContext.Provider value={assistant}>
         <div className="lumen-chat-window__frame">
-          <header className="lumen-chat-header">
+          {/* A div, not <header>: inside the dialog a <header> would be a second "banner" landmark on the host page */}
+          <div className="lumen-chat-header">
             <span className="lumen-chat-header__icon" aria-hidden="true">
               <AssistantIcon id={assistant.id} />
             </span>
@@ -74,7 +75,7 @@ export function ChatWindow({ assistant: assistantId, items, onSend, onClose, onS
             <button type="button" className="lumen-icon-button" aria-label="Close chat" onClick={onClose}>
               <CloseIcon />
             </button>
-          </header>
+          </div>
 
           {/* Focusable so keyboard users can scroll the history with arrow keys */}
           <div

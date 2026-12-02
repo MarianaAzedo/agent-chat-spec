@@ -54,7 +54,7 @@
   word-break: break-word;
 }
 
-/* Customer: white on ink 17.73 (light) / ink on accent-soft 13.77 (dark) */
+/* Customer: white on ink 17.73 (light) / light ink on #262A33 12.27 (dark) */
 .lumen-msg--customer .lumen-msg__bubble {
   background: var(--lumen-color-customer);
   color: var(--lumen-color-on-customer);
@@ -95,14 +95,14 @@
   color: var(--lumen-color-on-assistant-sales);
 }
 
-/* Lumen Support: 17.73 / 14.71. The line keeps the circle visible on dark paper. */
+/* Lumen Support: white on ink 17.73 / ink on light ink 15.14 */
 .lumen-msg__avatar--support {
   background: var(--lumen-color-assistant-support);
   color: var(--lumen-color-on-assistant-support);
   border-color: var(--lumen-color-border);
 }
 
-/* ---------- Meta (timestamp + status): small mono label, muted on paper 5.64 / 7.15 ---------- */
+/* ---------- Meta (timestamp + status): small mono label, muted on surface 6.05 / 6.63 ---------- */
 
 .lumen-msg__meta {
   display: flex;
@@ -120,7 +120,7 @@
   gap: var(--lumen-space-2);
 }
 
-/* ---------- Failed: error on paper 6.13 / 6.67 ---------- */
+/* ---------- Failed: error on surface 6.57 / 6.18 ---------- */
 
 .lumen-msg__error {
   display: flex;

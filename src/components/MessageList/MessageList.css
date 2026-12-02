@@ -4,7 +4,7 @@
   position: relative; /* contains the visually hidden live region */
 }
 
-/* The conversation sits on paper; agent bubbles are surface cards on top */
+/* The conversation sits on surface, so the chat reads as separate from the page behind it */
 .lumen-message-list {
   list-style: none;
   margin: 0;
@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--lumen-space-5);
-  background: var(--lumen-color-paper);
+  background: var(--lumen-color-surface);
   color: var(--lumen-color-text);
   font-family: var(--lumen-font-family);
 }

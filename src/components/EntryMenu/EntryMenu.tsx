@@ -36,8 +36,11 @@ export function EntryMenu({ onChoose, onClose }: EntryMenuProps) {
       // A click on the dialog element itself (not its contents) is a click on the backdrop
       onClick={(e) => e.target === dialogRef.current && onClose()}
     >
+      {/* Mobile only: decorative sheet handle (CSS hides it on desktop) */}
+      <span className="lumen-entry__handle" aria-hidden="true" />
       <div className="lumen-entry__inner">
-        <header className="lumen-entry__header">
+        {/* A div, not <header>: a <header> here would be a second "banner" landmark on the host page */}
+        <div className="lumen-entry__header">
           <div>
             <h2 id={titleId} className="lumen-entry__title">
               Chat with us
@@ -49,7 +52,7 @@ export function EntryMenu({ onChoose, onClose }: EntryMenuProps) {
           <button type="button" className="lumen-icon-button" aria-label="Close" onClick={onClose}>
             <CloseIcon />
           </button>
-        </header>
+        </div>
 
         <ul className="lumen-entry__options">
           {OPTIONS.map((id, i) => {

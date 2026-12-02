@@ -4,6 +4,7 @@ import { ChatWindow } from './ChatWindow';
 import { ASSISTANTS, type ChoosableAssistantId } from '../assistant/assistants';
 import { useScriptedAgent } from '../../demo/useScriptedAgent';
 import { SALES_HISTORY, SALES_SCRIPT, SUPPORT_HISTORY, SUPPORT_SCRIPT } from '../../demo/scripts';
+import { SampleSite } from '../../demo/SampleSite';
 
 type Args = { assistant: ChoosableAssistantId; onClose: () => void };
 
@@ -34,10 +35,11 @@ const meta: Meta<Args> = {
   parameters: { layout: 'fullscreen' },
   render: (args) => <Demo key={args.assistant} {...args} />,
   decorators: [
+    // The fictional Lumen website behind the window, for context (demo only)
     (Story) => (
-      <div style={{ minHeight: '100dvh', background: 'var(--lumen-color-surface)' }}>
+      <SampleSite>
         <Story />
-      </div>
+      </SampleSite>
     ),
   ],
   args: { onClose: fn() },
@@ -50,8 +52,8 @@ export default meta;
 
 type Story = StoryObj<Args>;
 
-/** Lumen Plans: amber header, bolt icon. Type a message to continue the conversation. */
+/** Lumen Plans: accent header (light) or accent icon and top line (dark), lightning icon. Type a message to continue the conversation. */
 export const Sales: Story = { args: { assistant: 'sales' } };
 
-/** Lumen Support: navy header, headset icon. */
+/** Lumen Support: ink header (light) or light ink icon and top line (dark), headphones icon. */
 export const Support: Story = { args: { assistant: 'support' } };

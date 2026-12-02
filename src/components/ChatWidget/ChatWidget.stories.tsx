@@ -4,20 +4,15 @@ import { ChatWidget } from './ChatWidget';
 import { ASSISTANTS } from '../assistant/assistants';
 import { useScriptedAgent } from '../../demo/useScriptedAgent';
 import { SALES_SCRIPT, SUPPORT_SCRIPT } from '../../demo/scripts';
+import { SampleSite } from '../../demo/SampleSite';
 
-/** A stand-in web page with the chat widget on it, wired to the demo agents. */
+/** The fictional Lumen website with the chat widget on it, wired to the demo agents. */
 function SamplePage() {
   const sales = useScriptedAgent({ greeting: ASSISTANTS.sales.greeting, script: SALES_SCRIPT });
   const support = useScriptedAgent({ greeting: ASSISTANTS.support.greeting, script: SUPPORT_SCRIPT });
 
   return (
-    <div style={{ minHeight: '100dvh', padding: 'var(--lumen-space-8) var(--lumen-space-4)', fontFamily: 'var(--lumen-font-family)', color: 'var(--lumen-color-text)', background: 'var(--lumen-color-surface)' }}>
-      <main style={{ maxWidth: 640, margin: '0 auto' }}>
-        <h1 style={{ fontSize: 'var(--lumen-font-size-2xl)', lineHeight: 'var(--lumen-line-height-tight)', margin: 0 }}>Lumen Energy</h1>
-        <p style={{ color: 'var(--lumen-color-muted)', lineHeight: 'var(--lumen-line-height-normal)' }}>
-          Sample page. Use the “Ask me anything” button in the bottom right.
-        </p>
-      </main>
+    <SampleSite>
       <ChatWidget
         contactHref="#contact"
         conversations={{
@@ -26,7 +21,7 @@ function SamplePage() {
         }}
         onStart={(id) => (id === 'sales' ? sales : support).reset()}
       />
-    </div>
+    </SampleSite>
   );
 }
 

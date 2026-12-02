@@ -56,14 +56,32 @@
   --lumen-color-customer: #121826;
   --lumen-color-on-customer: #ffffff;
 
-  /* Assistants. Lumen Plans: white on accent 5.18. Lumen Support: white on ink 17.73 */
+  /* Send button when there is text to send: white on ink 17.73 */
+  --lumen-color-send: #121826;
+  --lumen-color-on-send: #ffffff;
+
+  /* Assistants (avatar, menu tile). Lumen Plans: white on accent 5.18. Lumen Support: white on ink 17.73 */
   --lumen-color-assistant-sales: #c2410c;
   --lumen-color-on-assistant-sales: #ffffff;
   --lumen-color-assistant-support: #121826;
   --lumen-color-on-assistant-support: #ffffff;
 
+  /* Chat window headers: filled in the assistant's colour, no top line */
+  --lumen-color-header-sales: #c2410c;
+  --lumen-color-on-header-sales: #ffffff;      /* 5.18 */
+  --lumen-color-header-icon-sales: #ffffff;
+  --lumen-color-header-support: #121826;
+  --lumen-color-on-header-support: #ffffff;    /* 17.73 */
+  --lumen-color-header-icon-support: #ffffff;
+  --lumen-header-accent-width: 0px;           /* no accent line in light */
+  --lumen-color-window-top-sales: #e2e3e0;     /* top edge = the normal line */
+  --lumen-color-window-top-support: #e2e3e0;
+
   /* Scrim behind mobile sheets */
   --lumen-color-scrim: rgb(18 24 38 / 0.5);
+
+  /* Floating elements only: launcher, window, popover, sheet */
+  --lumen-shadow-floating: 0 24px 60px -20px rgb(18 24 38 / 0.35);
 }
 
 /* ======================= Dark theme ======================= */
@@ -88,13 +106,26 @@
     --lumen-color-success: #5fc48a;          /* surface 8.00 */
     --lumen-color-error: #f97066;            /* paper 6.67, surface 6.18 */
     --lumen-color-on-status: #121826;        /* on error 6.36, on success 8.23 */
-    --lumen-color-customer: #2b1e18;         /* accent-soft */
-    --lumen-color-on-customer: #ecedef;      /* 13.77 */
+    --lumen-color-customer: #262a33;         /* neutral */
+    --lumen-color-on-customer: #ecedef;      /* 12.27 */
+    --lumen-color-send: #f08a5d;             /* accent */
+    --lumen-color-on-send: #121826;          /* 7.18 */
     --lumen-color-assistant-sales: #f08a5d;
-    --lumen-color-on-assistant-sales: #121826; /* 7.18 */
-    --lumen-color-assistant-support: #181b22;  /* surface */
-    --lumen-color-on-assistant-support: #ecedef; /* 14.71 */
+    --lumen-color-on-assistant-sales: #121826;   /* 7.18 */
+    --lumen-color-assistant-support: #ecedef;    /* light ink tile */
+    --lumen-color-on-assistant-support: #121826; /* 15.14 */
+    /* Headers: surface, with the assistant's colour on the icon and a 3px top line */
+    --lumen-color-header-sales: #181b22;
+    --lumen-color-on-header-sales: #ecedef;      /* 14.71 */
+    --lumen-color-header-icon-sales: #f08a5d;    /* 6.97 */
+    --lumen-color-header-support: #181b22;
+    --lumen-color-on-header-support: #ecedef;    /* 14.71 */
+    --lumen-color-header-icon-support: #ecedef;  /* 14.71 */
+    --lumen-header-accent-width: 3px;            /* window top edge, follows the radius */
+    --lumen-color-window-top-sales: #f08a5d;
+    --lumen-color-window-top-support: #ecedef;
     --lumen-color-scrim: rgb(0 0 0 / 0.6);
+    --lumen-shadow-floating: 0 24px 60px -20px rgb(0 0 0 / 0.6);
   }
 }
 
@@ -116,13 +147,25 @@
   --lumen-color-success: #5fc48a;
   --lumen-color-error: #f97066;
   --lumen-color-on-status: #121826;
-  --lumen-color-customer: #2b1e18;
+  --lumen-color-customer: #262a33;
   --lumen-color-on-customer: #ecedef;
+  --lumen-color-send: #f08a5d;
+  --lumen-color-on-send: #121826;
   --lumen-color-assistant-sales: #f08a5d;
   --lumen-color-on-assistant-sales: #121826;
-  --lumen-color-assistant-support: #181b22;
-  --lumen-color-on-assistant-support: #ecedef;
+  --lumen-color-assistant-support: #ecedef;
+  --lumen-color-on-assistant-support: #121826;
+  --lumen-color-header-sales: #181b22;
+  --lumen-color-on-header-sales: #ecedef;
+  --lumen-color-header-icon-sales: #f08a5d;
+  --lumen-color-header-support: #181b22;
+  --lumen-color-on-header-support: #ecedef;
+  --lumen-color-header-icon-support: #ecedef;
+  --lumen-header-accent-width: 3px;
+  --lumen-color-window-top-sales: #f08a5d;
+  --lumen-color-window-top-support: #ecedef;
   --lumen-color-scrim: rgb(0 0 0 / 0.6);
+  --lumen-shadow-floating: 0 24px 60px -20px rgb(0 0 0 / 0.6);
 }
 
 /* ======================= Theme-independent ======================= */
@@ -181,7 +224,6 @@
 
   /* ---------- Elevation ---------- */
 
-  /* One soft shadow, for floating elements only: launcher, window, popover */
-  --lumen-shadow-floating: 0 20px 50px -30px rgb(18 24 38 / 0.35);
+  /* --lumen-shadow-floating is set per theme, above */
   --lumen-z-floating: 1000; /* launcher + desktop chat window */
 }
