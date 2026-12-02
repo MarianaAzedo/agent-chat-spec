@@ -65,7 +65,7 @@ export const EndToEnd: Story = {
     });
 
     await step('Choose "Explore plans & switch"', async () => {
-      await userEvent.click(await canvas.findByRole('button', { name: 'Explore plans & switch' }));
+      await userEvent.click(await canvas.findByRole('button', { name: /^Explore plans & switch/ }));
     });
 
     const input = await canvas.findByRole('textbox', { name: 'Message' });

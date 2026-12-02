@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# Lumen Energy assistant chat
+
+A **spec-as-code** for the chat with Lumen Energy's AI assistants. Instead of static mockups and a written spec, the behaviour is described by working React components: every state, wording rule and accessibility requirement is something you can open, click and read the source of.
+
+Lumen Energy is a **fictional brand**. The project was designed and built with AI coding tools, as a test of that workflow.
+
+## Who this is for
+
+Engineers picking up these components to build the real chat. Use it to see exactly how each state should look, behave, sound to a screen reader and respond to the keyboard, before you write your own version or reuse these.
+
+## How to navigate
+
+| Section | What's there |
+| --- | --- |
+| [Decisions](?path=/docs/decisions--docs) | Why things work the way they do, and the trade-offs. Read this first. |
+| [Foundations / Tokens](?path=/story/foundations-tokens--tokens) | Colours (with live contrast ratios), type scale. Everything else uses only these tokens. |
+| Chat / MessageBubble | One message: customer or agent, sending, failed, streaming. |
+| Chat / MessageList | The conversation and every agent state: thinking, streaming, stopped, clarifying question, error, case handoff. Includes a live demo that shows what a screen reader hears. |
+| Chat / ChatWindow | The full window for each assistant: Lumen Plans (sales) and Lumen Support. |
+| [Chat / Flow / End to end](?path=/story/chat-flow--end-to-end) | The whole journey, played automatically: launcher → menu → window → conversation → case. |
+| [Chat / Flow / Try it yourself](?path=/story/chat-flow--try-it-yourself) | The same page with no autoplay, for trying it with mouse, keyboard or a screen reader. |
+
+### Panels under each story
+
+- **Controls**: change the component's props and see the result.
+- **Actions**: callbacks the component fired (Retry, Stop, Close…).
+- **Interactions**: the steps of an automated story, pass or fail.
+- **Accessibility**: automated checks (axe) for the story on screen.
+
+## Where things live in the code
+
+| Path | What it is |
+| --- | --- |
+| `src/tokens.css` | Design tokens. The only source of colours, sizes and spacing. |
+| `src/components/` | The components. Each folder has the component, its CSS and its stories. |
+| `src/components/MessageList/announcements.ts` | Everything a screen reader hears, and when. |
+| `src/components/CaseHandoff/content.ts` | Fixed wording for case handoffs. |
+| `src/components/assistant/assistants.ts` | Assistant names, greetings and entry menu copy. |
+| `src/demo/` | **Demo only.** A scripted fake agent for the stories. Replace with the real agent platform. |
+
+## Run it locally
+
+```bash
+npm install
+npm run storybook
+```
+
+Storybook opens at http://localhost:6006.

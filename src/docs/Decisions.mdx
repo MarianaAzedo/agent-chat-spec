@@ -1,0 +1,130 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Decisions" />
+
+<div
+  role="note"
+  style={{
+    padding: 'var(--lumen-space-3) var(--lumen-space-4)',
+    border: 'var(--lumen-border-width-thick) solid var(--lumen-color-accent)',
+    borderRadius: 'var(--lumen-radius-md)',
+    color: 'var(--lumen-color-text)',
+    background: 'var(--lumen-color-surface)',
+  }}
+>
+  **Draft.** Drafted from the commit history and the components as built. Not yet reviewed: edit freely in `src/docs/Decisions.mdx`.
+</div>
+
+# Decisions
+
+Short records of why the chat works the way it does. Each has the decision, why we made it, and what it costs.
+
+---
+
+## 1. Disambiguation by language, not buttons
+
+**Decision:** When a request is ambiguous, the agent asks a plain question naming both options: "Do you want to change your plan, or get help with a bill?" The customer answers by typing.
+
+**Why:** The agent platform can only send text. A button design it can't render would drift from what customers actually see.
+
+**Trade-off:** Typing is slower than tapping, and the agent must understand free-text answers.
+
+---
+
+## 2. Who produces a state decides the component
+
+**Decision:** Things the agent says sit in the agent's row with its avatar (MessageBubble, CaseHandoff). States the chat window produces are separate components (TypingIndicator, AgentError).
+
+**Why:** It shows engineers where the data comes from, and explains why the error can have buttons when a clarifying question can't.
+
+**Trade-off:** More components to learn, and some are very small.
+
+---
+
+## 3. One polite live region; never announce streamed words
+
+**Decision:** MessageList owns one polite live region. It announces typing, finished agent messages, failures, stops, errors and cases. Streaming text is ignored until the message finishes.
+
+**Why:** Reading word by word is unusable, and several live regions compete. We avoid `role="log"` because it would announce every text change.
+
+**Trade-off:** Screen reader users hear a long reply only once it's complete.
+
+---
+
+## 4. Status text instead of fading a sending bubble
+
+**Decision:** A message being sent shows "Sending…" under the bubble. The bubble stays at full strength.
+
+**Why:** Fading the bubble would lower its contrast (white on navy is 16.52:1 at full strength) and signal the state by appearance alone.
+
+**Trade-off:** One more line of small text under each message while it sends.
+
+---
+
+## 5. Case handoff instead of live agents
+
+**Decision:** Lumen has no live agents, so escalation always opens a case. The message shows the case number with Copy, "We'll reply within 3 working days", that the reply comes by email, and a next step. The wording is fixed in `content.ts`.
+
+**Why:** Promises must match what we can deliver. Fixed wording stops "ticket", "reference" or hour-based promises creeping in.
+
+**Trade-off:** Changing the wording needs a code change.
+
+---
+
+## 6. Entry menu instead of page-based routing
+
+**Decision:** The launcher opens a menu: "Explore plans & switch" or "Help with my account". The choice decides which assistant answers.
+
+**Why:** Customers pick by need, wherever they are on the site. Routing by page would guess wrong, for example someone on a plans page who needs help with a bill.
+
+**Trade-off:** One extra step before chatting, and switching means closing the chat and choosing again.
+
+---
+
+## 7. Separate colour, icon and name per assistant
+
+**Decision:** Lumen Plans is amber with a bolt icon. Lumen Support is navy with a headset. The name appears in the header, the avatar and every announcement ("Lumen Plans said…").
+
+**Why:** Customers need to know who they're talking to. Colour alone doesn't work for screen readers or people with colour vision deficiency.
+
+**Trade-off:** Two identities to maintain. Both colours are aliases of existing brand tokens.
+
+---
+
+## 8. Send waits while the agent streams, with a spoken reason
+
+**Decision:** Customers can type while the agent streams, but Send waits until the answer finishes or is stopped. Send uses `aria-disabled`, not `disabled`. A visible reason appears, and pressing Enter announces it.
+
+**Why:** Typing keeps the customer's thought. Disabled buttons can't be focused, so they can't explain themselves.
+
+**Trade-off:** Customers can't queue a message; they wait or press Stop.
+
+---
+
+## 9. Focus returns to the message field after Stop, Retry or Try again
+
+**Decision:** When one of these is pressed, focus moves to the message field before the button disappears.
+
+**Why:** Otherwise focus falls to the top of the page and keyboard and screen reader users lose their place. The field is where they'll act next.
+
+**Trade-off:** Focus moves on its own; the live region confirms what happened.
+
+---
+
+## 10. Tokens only, contrast checked
+
+**Decision:** Components use only tokens from `tokens.css`. Every text and background pair meets WCAG 2.2 AA, and the Tokens page computes ratios live.
+
+**Why:** One place to change the brand, and contrast can't break silently.
+
+**Trade-off:** Even small values (border widths, shadows) need a token first.
+
+---
+
+## 11. Native dialogs; the window is modal only on mobile
+
+**Decision:** The menu and window use the browser's `<dialog>`. The menu is always modal. The window is modal on mobile (full screen) and non-modal on desktop. Closing either returns focus to the launcher.
+
+**Why:** Native dialogs block the background and handle Escape. On desktop, customers may want to read the page while chatting.
+
+**Trade-off:** Two behaviours to test, and the 640px breakpoint lives in both CSS and code.

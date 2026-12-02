@@ -24,7 +24,6 @@ export function EntryMenu({ onChoose, onClose }: EntryMenuProps) {
   const firstOptionRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const subtitleId = useId();
-  const optionId = useId();
 
   useDialog(dialogRef, { modal: true, onClose, initialFocus: firstOptionRef });
 
@@ -57,24 +56,20 @@ export function EntryMenu({ onChoose, onClose }: EntryMenuProps) {
             const a = ASSISTANTS[id];
             return (
               <li key={id}>
+                {/* The accessible name is all the visible text (title, then description),
+                    so voice control users can say what they see (WCAG 2.5.3 Label in Name). */}
                 <button
                   ref={i === 0 ? firstOptionRef : undefined}
                   type="button"
                   className={`lumen-entry__option lumen-entry__option--${id}`}
-                  aria-labelledby={`${optionId}-${id}-title`}
-                  aria-describedby={`${optionId}-${id}-desc`}
                   onClick={() => onChoose(id)}
                 >
                   <span className="lumen-entry__icon" aria-hidden="true">
                     <AssistantIcon id={id} />
                   </span>
                   <span className="lumen-entry__text">
-                    <span id={`${optionId}-${id}-title`} className="lumen-entry__option-title">
-                      {a.menuTitle}
-                    </span>
-                    <span id={`${optionId}-${id}-desc`} className="lumen-entry__option-desc">
-                      {a.menuDescription}
-                    </span>
+                    <span className="lumen-entry__option-title">{a.menuTitle}</span>
+                    <span className="lumen-entry__option-desc">{a.menuDescription}</span>
                   </span>
                 </button>
               </li>
