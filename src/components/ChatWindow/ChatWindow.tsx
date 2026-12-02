@@ -1,10 +1,10 @@
-import { useId, useLayoutEffect, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { ASSISTANTS, type ChoosableAssistantId } from '../assistant/assistants';
 import { AssistantContext } from '../assistant/assistantContext';
 import { AssistantIcon } from '../assistant/AssistantIcon';
 import { CloseIcon } from '../icons/icons';
 import { MessageList, type MessageListHandle } from '../MessageList/MessageList';
-import type { ChatItem } from '../MessageList/announcements';
+import type { ChatItem, HandoverOffer } from '../MessageList/announcements';
 import { MessageInput } from '../MessageInput/MessageInput';
 import { useDialog } from '../shared/useDialog';
 import { MOBILE_QUERY, useMediaQuery } from '../shared/useMediaQuery';
@@ -20,6 +20,8 @@ export type ChatWindowProps = {
   onStop?: (id: string) => void;
   onRetry?: (id: string) => void;
   onTryAgain?: (id: string) => void;
+  /** The customer accepted an offer to continue with the other assistant */
+  onHandover?: (offer: HandoverOffer) => void;
   contactHref?: string;
 };
 
@@ -33,7 +35,17 @@ const isBusy = (items: ChatItem[]) =>
  * Mobile: full screen and modal (the page behind is blocked).
  * Opening focuses the text field. The parent returns focus to the launcher on close.
  */
-export function ChatWindow({ assistant: assistantId, items, onSend, onClose, onStop, onRetry, onTryAgain, contactHref }: ChatWindowProps) {
+export function ChatWindow({
+  assistant: assistantId,
+  items,
+  onSend,
+  onClose,
+  onStop,
+  onRetry,
+  onTryAgain,
+  onHandover,
+  contactHref,
+}: ChatWindowProps) {
   const assistant = ASSISTANTS[assistantId];
   const isMobile = useMediaQuery(MOBILE_QUERY);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -50,6 +62,16 @@ export function ChatWindow({ assistant: assistantId, items, onSend, onClose, onS
     const el = scrollRef.current;
     if (el && nearBottom.current) el.scrollTop = el.scrollHeight;
   }, [items]);
+
+  // Handover: the same window changes assistant (name, colour, icon, accessible
+  // name). The button that was pressed is gone, so focus goes to the text field.
+  const prevAssistant = useRef(assistantId);
+  useEffect(() => {
+    if (prevAssistant.current === assistantId) return;
+    prevAssistant.current = assistantId;
+    nearBottom.current = true;
+    inputRef.current?.focus();
+  }, [assistantId]);
 
   // After Stop / Retry / Try again the button disappears: move focus to the text field first
   const thenFocusInput = (action?: (id: string) => void) => (id: string) => {
@@ -96,6 +118,7 @@ export function ChatWindow({ assistant: assistantId, items, onSend, onClose, onS
               onStop={thenFocusInput(onStop)}
               onRetry={thenFocusInput(onRetry)}
               onTryAgain={thenFocusInput(onTryAgain)}
+              onHandover={onHandover}
             />
           </div>
 

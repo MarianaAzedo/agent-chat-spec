@@ -12,6 +12,7 @@ type Args = { assistant: ChoosableAssistantId; onClose: () => void };
 function Demo({ assistant, onClose }: Args) {
   const sales = assistant === 'sales';
   const agent = useScriptedAgent({
+    assistant,
     greeting: ASSISTANTS[assistant].greeting,
     createBrain: sales ? createSalesAgent : createSupportAgent,
     history: sales ? SALES_HISTORY : SUPPORT_HISTORY,

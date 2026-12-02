@@ -20,7 +20,7 @@ import { Meta } from '@storybook/blocks';
 
 Short records of why the chat works the way it does: the decision, why, what it costs, and where it came from.
 
-Entries 1 to 7 come from real constraints in my work on production sales and service agents. Entries 8 to 15 were made for this project.
+Entries 1 to 7 come from real constraints in my work on production sales and service agents. Entries 8 to 16 were made for this project.
 
 ---
 
@@ -110,7 +110,7 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 
 ## 8. Who produces a state decides the component
 
-**Decision:** Things the agent says sit in the agent's row with its avatar (MessageBubble, CaseHandoff, BillSummary). States the chat window produces are separate components (TypingIndicator, AgentError).
+**Decision:** Things the agent says sit in the agent's row with its avatar (MessageBubble, CaseHandoff, BillSummary). States the chat window produces are separate components (TypingIndicator, AgentError, HandoverDivider).
 
 **Why:** It shows engineers where the data comes from, and explains why the error can have buttons when a clarifying question can't.
 
@@ -201,3 +201,15 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 **Trade-off:** Two rules to explain: a pay link can look like a button, but never offers a choice. Payment always happens in the online account, so card details never enter the chat.
 
 **Origin:** Built for this project, consistent with entry 1.
+
+---
+
+## 16. Hand over between assistants, with consent
+
+**Decision:** When a customer asks one assistant about something the other handles, it offers to hand over: "Paying a bill is something Lumen Support can help with. Want me to open it? I'll pass on your question." An "Open Lumen Support" button does it, and so does typing "yes". The same window then changes assistant, shows "You're now chatting with Lumen Support", carries the question over and answers it. The button is an action, as in entry 15, and disappears once the conversation moves on.
+
+**Why:** Switching silently changes the assistant's name, colour and voice mid-conversation, which is disorienting, especially with a screen reader. Carrying the question over means the customer never repeats themselves.
+
+**Trade-off:** One extra step for the customer.
+
+**Origin:** In the real product, the legacy assistant couldn't be changed, so customers had to close the chat and choose again in the entry menu. This is the version I'd design without that constraint.

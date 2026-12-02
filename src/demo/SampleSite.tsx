@@ -56,6 +56,9 @@ export function SampleSite({ children }: { children?: ReactNode }) {
             <li>
               <strong>Lumen Plans:</strong> compare plans, switch to Lumen, renew my contract
             </li>
+            <li>
+              <strong>Either one:</strong> ask about the other’s topics to see a handover
+            </li>
           </ul>
         </section>
 

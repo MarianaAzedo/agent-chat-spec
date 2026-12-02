@@ -24,6 +24,7 @@ type CustomerProps = BaseProps & {
   stopped?: never;
   onStop?: never;
   links?: never;
+  action?: never;
 };
 
 type AgentProps = BaseProps & {
@@ -40,6 +41,11 @@ type AgentProps = BaseProps & {
    * somewhere. Never use them for payment or personal details in the chat.
    */
   links?: { label: string; href: string }[];
+  /**
+   * One action button under the reply, e.g. "Open Lumen Support". Shown once
+   * the reply has finished. An action, never a choice (see Decisions 15 and 16).
+   */
+  action?: { label: string; icon?: ReactNode; onClick: () => void };
   status?: never;
   onRetry?: never;
 };
@@ -70,7 +76,9 @@ export function MessageBubble(props: MessageBubbleProps) {
   const status = isAgent ? undefined : props.status;
   const streaming = isAgent ? props.streaming : false;
   const stopped = isAgent ? props.stopped && !props.streaming : false;
-  const links = isAgent && !streaming && !stopped ? (props.links ?? []) : [];
+  const finished = isAgent && !streaming && !stopped;
+  const links = finished ? (props.links ?? []) : [];
+  const action = finished ? props.action : undefined;
   const errorId = useId();
   const assistant = useAssistant();
   const authorLabel = isAgent ? `${assistant.name} said:` : 'You said:';
@@ -110,6 +118,15 @@ export function MessageBubble(props: MessageBubbleProps) {
             <button type="button" className="lumen-action lumen-action--neutral" onClick={isAgent ? props.onStop : undefined}>
               <StopIcon />
               Stop<span className="lumen-visually-hidden"> response</span>
+            </button>
+          </div>
+        )}
+
+        {action && (
+          <div className="lumen-msg__actions">
+            <button type="button" className="lumen-action lumen-action--neutral" onClick={action.onClick}>
+              {action.icon}
+              {action.label}
             </button>
           </div>
         )}

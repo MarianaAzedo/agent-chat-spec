@@ -10,6 +10,8 @@
  * - Links go under a reply. No buttons inside the chat.
  */
 import type { ChatItem } from '../components/MessageList/announcements';
+import { ASSISTANTS, type ChoosableAssistantId } from '../components/assistant/assistants';
+import { HANDOVER_COPY } from '../components/HandoverDivider/content';
 import type { AgentBrain, AgentReply } from './useScriptedAgent';
 
 /* ------------------------------------------------------------------ */
@@ -27,7 +29,8 @@ type Step = {
   retry: (text: string) => Turn;
 };
 
-type Topic = { match: RegExp; start: () => Turn };
+/** `start` gets what the customer typed, as typed (for handovers) */
+type Topic = { match: RegExp; start: (said: string) => Turn };
 
 type TextReply = Extract<AgentReply, { text: string }>;
 const say = (text: string, extra: Omit<TextReply, 'text'> = {}): AgentReply => ({ text, ...extra });
@@ -55,7 +58,7 @@ function createBrain(topics: Topic[], fallback: AgentReply): AgentBrain {
     if (answered) return go(answered);
     // 2. A new topic (customers change their minds)
     const topic = topics.find((t) => t.match.test(text));
-    if (topic) return go(topic.start());
+    if (topic) return go(topic.start(raw.trim()));
     // 3. Not an answer: explain and ask again
     if (waiting) return go(waiting.retry(text));
     // 4. Wrapping up
@@ -70,6 +73,25 @@ function yesNo(onYes: () => Turn, onNo: () => Turn, question: string): Step {
   return {
     answer: (text) => (YES.test(text) ? onYes() : NO.test(text) ? onNo() : null),
     retry: () => ({ replies: [say(`Sorry, I didn’t catch that. ${question} You can answer yes or no.`)], next: yesNo(onYes, onNo, question) }),
+  };
+}
+
+/**
+ * A topic the other assistant handles: offer to hand over, with consent.
+ * "Yes" (typed, or the Open button) switches and carries the question over.
+ */
+function handoverTo(to: ChoosableAssistantId, topic: string) {
+  return (said: string): Turn => {
+    const offer = { to, question: said };
+    const name = ASSISTANTS[to].name;
+    return {
+      replies: [say(HANDOVER_COPY.offer(topic, name), { handover: offer })],
+      next: yesNo(
+        () => ({ replies: [{ handOver: offer }] }),
+        () => ({ replies: [say(HANDOVER_COPY.declined)] }),
+        `Want me to open ${name}?`,
+      ),
+    };
   };
 }
 
@@ -194,11 +216,23 @@ function highBillStep(): Step {
   };
 }
 
+const caseUpdate = (): Turn => ({
+  replies: [
+    say('I can see your case 00519274 is open, and our billing team is working on it. We’ll reply within 3 working days of when it was opened, by email.'),
+    ANYTHING_ELSE,
+  ],
+});
+
 const SUPPORT_TOPICS: Topic[] = [
   // Before "pay": "my bill is too high" is about the amount, not paying it
   { match: /high|too much|expensive|went up|gone up|so big|why is my bill|increase/, start: highBill },
   { match: /meter|reading|read my|submit/, start: () => meterReading() },
   { match: /\bpay|balance|owe|last bill|how much is my bill/, start: payBill },
+  { match: /\bcase\b|update on/, start: caseUpdate },
+  // Lumen Plans topics: offer to hand over
+  { match: /switch|sign up|join lumen|move to lumen/, start: handoverTo('sales', 'Switching to Lumen') },
+  { match: /new plan|change (my )?plan|different plan/, start: handoverTo('sales', 'Changing to a new plan') },
+  { match: /compar|cheaper plan|\bplans\b|tariff/, start: handoverTo('sales', 'Comparing plans') },
 ];
 
 const SUPPORT_FALLBACK = say(
@@ -277,6 +311,11 @@ const SALES_TOPICS: Topic[] = [
   { match: /renew|contract|\bends?\b|ending|expir/, start: renewContract },
   { match: /compar|cheap|price|cost|plans|tariff|\brates?\b|green|renewable|smart flex|fixed saver/, start: comparePlans },
   { match: /switch|join|sign up|move to lumen|become a customer/, start: switchToLumen },
+  // Lumen Support topics: offer to hand over
+  { match: /high|too much|expensive|went up|gone up|why is my bill|increase/, start: handoverTo('support', 'Looking into a high bill') },
+  { match: /meter|reading|read my/, start: handoverTo('support', 'Submitting a meter reading') },
+  { match: /\bpay|balance|owe|last bill/, start: handoverTo('support', 'Paying a bill') },
+  { match: /\bcase\b|update on/, start: handoverTo('support', 'Checking on a case') },
 ];
 
 const SALES_FALLBACK = say(

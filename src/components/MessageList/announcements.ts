@@ -1,6 +1,8 @@
 import type { MessageStatus } from '../MessageBubble';
 import { caseHandoffText } from '../CaseHandoff/content';
 import { billSummaryText } from '../BillSummary/content';
+import { handoverText } from '../HandoverDivider/content';
+import { ASSISTANTS, type ChoosableAssistantId } from '../assistant/assistants';
 
 /* ------------------------------------------------------------------ */
 /* Data model: one entry per thing shown in the conversation           */
@@ -9,12 +11,16 @@ import { billSummaryText } from '../BillSummary/content';
 /** A link shown under an agent reply, e.g. "Pay online". Links go somewhere; actions inside the chat stay out. */
 export type MessageLink = { label: string; href: string };
 
+/** An offer to continue with the other assistant, carrying the customer's question */
+export type HandoverOffer = { to: ChoosableAssistantId; question: string };
+
 export type ChatItem =
   | { id: string; type: 'message'; author: 'customer'; text: string; timestamp?: string; status?: MessageStatus }
-  | { id: string; type: 'message'; author: 'agent'; text: string; timestamp?: string; streaming?: boolean; stopped?: boolean; links?: MessageLink[] }
+  | { id: string; type: 'message'; author: 'agent'; text: string; timestamp?: string; streaming?: boolean; stopped?: boolean; links?: MessageLink[]; handover?: HandoverOffer }
   | { id: string; type: 'typing' }
   | { id: string; type: 'agent-error' }
   | { id: string; type: 'case-handoff'; caseNumber: string; email?: string; timestamp?: string }
+  | { id: string; type: 'handover'; to: ChoosableAssistantId }
   | { id: string; type: 'bill-summary'; amount: string; period: string; dueDate: string; payHref: string; timestamp?: string };
 
 /* ------------------------------------------------------------------ */
@@ -52,6 +58,11 @@ export function getAnnouncements(prev: ChatItem[], next: ChatItem[], assistant =
 
       case 'case-handoff':
         if (!old) out.push(ANNOUNCE.agentSaid(assistant, caseHandoffText(item.caseNumber, item.email)));
+        break;
+
+      case 'handover':
+        // Once, when the new assistant takes over
+        if (!old) out.push(handoverText(ASSISTANTS[item.to].name));
         break;
 
       case 'bill-summary':

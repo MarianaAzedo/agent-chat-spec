@@ -4,7 +4,11 @@ import { TypingIndicator } from '../TypingIndicator/TypingIndicator';
 import { AgentError } from '../AgentError/AgentError';
 import { CaseHandoff } from '../CaseHandoff/CaseHandoff';
 import { BillSummary } from '../BillSummary/BillSummary';
-import { getAnnouncements, type ChatItem } from './announcements';
+import { HandoverDivider } from '../HandoverDivider/HandoverDivider';
+import { HANDOVER_COPY } from '../HandoverDivider/content';
+import { ASSISTANTS } from '../assistant/assistants';
+import { AssistantIcon } from '../assistant/AssistantIcon';
+import { getAnnouncements, type ChatItem, type HandoverOffer } from './announcements';
 import { AnnounceContext } from './announceContext';
 import { useAssistant } from '../assistant/assistantContext';
 import '../shared/shared.css';
@@ -19,6 +23,8 @@ export type MessageListProps = {
   onRetry?: (id: string) => void;
   onStop?: (id: string) => void;
   onTryAgain?: (id: string) => void;
+  /** The customer accepted a handover offer. Without it, offers show no button. */
+  onHandover?: (offer: HandoverOffer) => void;
   /** Called with each text sent to the live region (useful for tests and demos) */
   onAnnounce?: (text: string) => void;
   /** Gives the parent `announce(text)`, so it can use this list's live region too */
@@ -38,6 +44,7 @@ export function MessageList({
   onRetry,
   onStop,
   onTryAgain,
+  onHandover,
   onAnnounce,
   ref,
 }: MessageListProps) {
@@ -78,6 +85,10 @@ export function MessageList({
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  // A handover offer's button only shows while the offer is the latest item.
+  // Once the conversation moves on (e.g. the customer types "no"), it goes away.
+  const lastId = items[items.length - 1]?.id;
+
   return (
     <AnnounceContext.Provider value={announce}>
     <div className="lumen-message-list-root">
@@ -90,6 +101,8 @@ export function MessageList({
               return <AgentError key={item.id} contactHref={contactHref} onTryAgain={() => onTryAgain?.(item.id)} />;
             case 'case-handoff':
               return <CaseHandoff key={item.id} caseNumber={item.caseNumber} email={item.email} timestamp={item.timestamp} />;
+            case 'handover':
+              return <HandoverDivider key={item.id} to={item.to} />;
             case 'bill-summary':
               return (
                 <BillSummary
@@ -114,6 +127,15 @@ export function MessageList({
                   streaming={item.streaming}
                   stopped={item.stopped}
                   links={item.links}
+                  action={
+                    item.handover && onHandover && item.id === lastId
+                      ? {
+                          label: HANDOVER_COPY.open(ASSISTANTS[item.handover.to].name),
+                          icon: <AssistantIcon id={item.handover.to} />,
+                          onClick: () => onHandover(item.handover!),
+                        }
+                      : undefined
+                  }
                   onStop={() => onStop?.(item.id)}
                 >
                   {item.text}
