@@ -12,12 +12,14 @@ import { Meta } from '@storybook/blocks';
     background: 'var(--lumen-color-surface)',
   }}
 >
-  **Draft.** Drafted from the commit history and the components as built. Not yet reviewed: edit freely in `src/docs/Decisions.mdx`.
+  **Draft.** Drafted from the commit history, the components as built and my notes on the real project. Not yet reviewed. Edit it freely in `src/docs/Decisions.mdx`
 </div>
 
 # Decisions
 
-Short records of why the chat works the way it does. Each has the decision, why we made it, and what it costs.
+Short records of why the chat works the way it does: the decision, why, what it costs, and where it came from.
+
+Entries 1 to 7 come from real constraints in my work on production sales and service agents. Entries 8 to 14 were made for this project.
 
 ---
 
@@ -25,49 +27,59 @@ Short records of why the chat works the way it does. Each has the decision, why 
 
 **Decision:** When a request is ambiguous, the agent asks a plain question naming both options: "Do you want to change your plan, or get help with a bill?" The customer answers by typing.
 
-**Why:** The agent platform can only send text. A button design it can't render would drift from what customers actually see.
+**Why:** A button design the platform can't render would drift from what customers actually see.
 
 **Trade-off:** Typing is slower than tapping, and the agent must understand free-text answers.
 
----
-
-## 2. Who produces a state decides the component
-
-**Decision:** Things the agent says sit in the agent's row with its avatar (MessageBubble, CaseHandoff). States the chat window produces are separate components (TypingIndicator, AgentError).
-
-**Why:** It shows engineers where the data comes from, and explains why the error can have buttons when a clarifying question can't.
-
-**Trade-off:** More components to learn, and some are very small.
+**Origin:** The agent platform I design for has no buttons or lists, so every choice has to happen in natural language.
 
 ---
 
-## 3. One polite live region; never announce streamed words
+## 2. Content-based acceptance criteria
 
-**Decision:** MessageList owns one polite live region. It announces typing, finished agent messages, failures, stops, errors and cases. Streaming text is ignored until the message finishes.
+**Decision:** Agent messages are specified by the content they must include, not by exact wording. Exact wording is fixed only where consistency matters (see 4).
 
-**Why:** Reading word by word is unusable, and several live regions compete. We avoid `role="log"` because it would announce every text change.
+**Why:** AI replies vary between conversations. Checking content separates real errors from rewording, and the same list guides how the agent is trained.
 
-**Trade-off:** Screen reader users hear a long reply only once it's complete.
+**Trade-off:** Testers need judgement: a reply can pass and still read awkwardly.
 
----
-
-## 4. Status text instead of fading a sending bubble
-
-**Decision:** A message being sent shows "Sending…" under the bubble. The bubble stays at full strength.
-
-**Why:** Fading the bubble would lower its contrast (white on navy is 16.52:1 at full strength) and signal the state by appearance alone.
-
-**Trade-off:** One more line of small text under each message while it sends.
+**Origin:** Testers failed correct answers that were worded differently, so I specified bot messages as required content ("must include the contract end date"), which also helps train the agent.
 
 ---
 
-## 5. Case handoff instead of live agents
+## 3. Case handoff instead of live agents
 
-**Decision:** Lumen has no live agents, so escalation always opens a case. The message shows the case number with Copy, "We'll reply within 3 working days", that the reply comes by email, and a next step. The wording is fixed in `content.ts`.
+**Decision:** Escalation always opens a case. The message shows the case number with Copy, when we'll reply, that the reply comes by email, and a next step. No wait time, no queue, no "connecting you to a person".
 
-**Why:** Promises must match what we can deliver. Fixed wording stops "ticket", "reference" or hour-based promises creeping in.
+**Why:** Promises must match what the business can deliver.
+
+**Trade-off:** Customers who want to talk to someone now can't, so the next step must be clear.
+
+**Origin:** The business has no live chat agents, so escalation always means opening a case.
+
+---
+
+## 4. Fixed wording: "case number" and "3 working days"
+
+**Decision:** The case handoff wording is fixed in `CaseHandoff/content.ts`: always "case number" and "We'll reply within 3 working days". Never "ticket", "query" or "reference", and never hours.
+
+**Why:** One term everywhere, so customers quote the right thing when they get in touch.
 
 **Trade-off:** Changing the wording needs a code change.
+
+**Origin:** I standardised these terms across every journey so the agent never contradicts itself.
+
+---
+
+## 5. Never show a phone number
+
+**Decision:** The agent never gives out a phone number. When it can't help, the way out is "Contact us", a link to a contact page.
+
+**Why:** A language model can repeat or invent a phone number that's wrong or out of date. Sending every contact request to one form means the agent never learns to give out a number, and every request arrives with the details the team needs.
+
+**Trade-off:** Customers who prefer to call have to find the number elsewhere.
+
+**Origin:** We redirected every journey to a contact form so the agent is never trained to give out a number. In this demo, "Contact us" is a link, not a number.
 
 ---
 
@@ -79,19 +91,59 @@ Short records of why the chat works the way it does. Each has the decision, why 
 
 **Trade-off:** One extra step before chatting, and switching means closing the chat and choosing again.
 
+**Origin:** During a two-assistant transition period, we tested both options with UX research and the menu won.
+
 ---
 
 ## 7. Separate colour, icon and name per assistant
 
 **Decision:** Lumen Plans is amber with a bolt icon. Lumen Support is navy with a headset. The name appears in the header, the avatar and every announcement ("Lumen Plans said…").
 
-**Why:** Customers need to know who they're talking to. Colour alone doesn't work for screen readers or people with colour vision deficiency.
+**Why:** Colour alone doesn't work for screen readers or people with colour vision deficiency, so name and icon carry it too.
 
 **Trade-off:** Two identities to maintain. Both colours are aliases of existing brand tokens.
 
+**Origin:** Customers in testing needed to know which assistant they were talking to.
+
 ---
 
-## 8. Send waits while the agent streams, with a spoken reason
+## 8. Who produces a state decides the component
+
+**Decision:** Things the agent says sit in the agent's row with its avatar (MessageBubble, CaseHandoff). States the chat window produces are separate components (TypingIndicator, AgentError).
+
+**Why:** It shows engineers where the data comes from, and explains why the error can have buttons when a clarifying question can't.
+
+**Trade-off:** More components to learn, and some are very small.
+
+**Origin:** Built for this project.
+
+---
+
+## 9. One polite live region; never announce streamed words
+
+**Decision:** MessageList owns one polite live region. It announces typing, finished agent messages, failures, stops, errors and cases. Streaming text is ignored until the message finishes.
+
+**Why:** Reading word by word is unusable, and several live regions compete. We avoid `role="log"` because it would announce every text change.
+
+**Trade-off:** Screen reader users hear a long reply only once it's complete.
+
+**Origin:** Accessibility best practice.
+
+---
+
+## 10. Status text instead of fading a sending bubble
+
+**Decision:** A message being sent shows "Sending…" under the bubble. The bubble stays at full strength.
+
+**Why:** Fading the bubble would lower its contrast (white on navy is 16.52:1 at full strength) and signal the state by appearance alone.
+
+**Trade-off:** One more line of small text under each message while it sends.
+
+**Origin:** Accessibility best practice.
+
+---
+
+## 11. Send waits while the agent streams, with a spoken reason
 
 **Decision:** Customers can type while the agent streams, but Send waits until the answer finishes or is stopped. Send uses `aria-disabled`, not `disabled`. A visible reason appears, and pressing Enter announces it.
 
@@ -99,9 +151,11 @@ Short records of why the chat works the way it does. Each has the decision, why 
 
 **Trade-off:** Customers can't queue a message; they wait or press Stop.
 
+**Origin:** Built for this project.
+
 ---
 
-## 9. Focus returns to the message field after Stop, Retry or Try again
+## 12. Focus returns to the message field after Stop, Retry or Try again
 
 **Decision:** When one of these is pressed, focus moves to the message field before the button disappears.
 
@@ -109,9 +163,11 @@ Short records of why the chat works the way it does. Each has the decision, why 
 
 **Trade-off:** Focus moves on its own; the live region confirms what happened.
 
+**Origin:** Accessibility best practice.
+
 ---
 
-## 10. Tokens only, contrast checked
+## 13. Tokens only, contrast checked
 
 **Decision:** Components use only tokens from `tokens.css`. Every text and background pair meets WCAG 2.2 AA, and the Tokens page computes ratios live.
 
@@ -119,12 +175,16 @@ Short records of why the chat works the way it does. Each has the decision, why 
 
 **Trade-off:** Even small values (border widths, shadows) need a token first.
 
+**Origin:** Built for this project.
+
 ---
 
-## 11. Native dialogs; the window is modal only on mobile
+## 14. Native dialogs; the window is modal only on mobile
 
 **Decision:** The menu and window use the browser's `<dialog>`. The menu is always modal. The window is modal on mobile (full screen) and non-modal on desktop. Closing either returns focus to the launcher.
 
 **Why:** Native dialogs block the background and handle Escape. On desktop, customers may want to read the page while chatting.
 
 **Trade-off:** Two behaviours to test, and the 640px breakpoint lives in both CSS and code.
+
+**Origin:** Accessibility best practice.
