@@ -1,32 +1,38 @@
-/* Shared chat styles. Uses only tokens from src/tokens.css. */
+/* Shared chat styles. Uses only tokens from src/tokens.css. Ratios: light / dark. */
 
-/* ---------- Action buttons (Retry, Stop, Try again) ---------- */
+/* ---------- Action buttons (Retry, Stop, Try again, Copy) ---------- */
 
 .lumen-action {
   display: inline-flex;
   align-items: center;
+  gap: var(--lumen-space-2);
   font: inherit;
   font-size: var(--lumen-font-size-sm);
   font-weight: var(--lumen-font-weight-bold);
   line-height: var(--lumen-line-height-normal);
-  padding: var(--lumen-space-1) var(--lumen-space-3); /* ≥24px tall: WCAG 2.2 target size */
+  padding: var(--lumen-space-1) var(--lumen-space-4); /* ≥24px tall: WCAG 2.2 target size */
   border: var(--lumen-border-width-thin) solid;
-  border-radius: var(--lumen-radius-md);
+  border-radius: var(--lumen-radius-pill);
   background: var(--lumen-color-surface);
   cursor: pointer;
 }
 
-/* Neutral: text 15.63:1, outline 3.26:1 on surface */
+.lumen-action .lumen-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Neutral: ink on surface 17.73 / 14.71; outline border-strong 3.43 / 3.56 */
 .lumen-action--neutral {
   color: var(--lumen-color-text);
-  border-color: var(--lumen-color-border);
+  border-color: var(--lumen-color-border-strong);
 }
 
 .lumen-action--neutral:hover {
   border-color: var(--lumen-color-text);
 }
 
-/* Danger: 5.90:1 on surface; inverted on hover, white on error 5.90:1 */
+/* Danger: error on surface 6.57 / 6.18; inverted on hover, on-status on error 6.57 / 6.36 */
 .lumen-action--danger {
   color: var(--lumen-color-error);
   border-color: var(--lumen-color-error);
@@ -37,32 +43,37 @@
   color: var(--lumen-color-on-status);
 }
 
-/* ---------- Text link (Contact us) — navy on surface 16.52:1 ---------- */
+/* ---------- Text link (Contact us): ink, underlined in accent ---------- */
 
 .lumen-link {
   font-size: var(--lumen-font-size-sm);
   font-weight: var(--lumen-font-weight-bold);
-  color: var(--lumen-color-brand-navy);
+  color: var(--lumen-color-text);
   text-decoration: underline;
-  text-underline-offset: var(--lumen-border-width-thick);
+  text-decoration-color: var(--lumen-color-accent);
+  text-decoration-thickness: var(--lumen-border-width-thick);
+  text-underline-offset: 0.2em;
 }
 
-/* ---------- Visible focus ring for keyboard users ---------- */
+.lumen-link:hover {
+  color: var(--lumen-color-accent);
+}
+
+/* ---------- Visible focus ring for keyboard users: accent, 4.83+ on paper ---------- */
 
 .lumen-action:focus-visible,
 .lumen-link:focus-visible {
-  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-focus);
   outline-offset: var(--lumen-border-width-thick);
-  border-radius: var(--lumen-radius-sm);
 }
 
-.lumen-action:focus-visible {
-  border-radius: var(--lumen-radius-md);
+.lumen-link:focus-visible {
+  border-radius: var(--lumen-radius-sm);
 }
 
 /* ---------- Icon button (Close) ----------
  * Takes the colour of its surroundings, so the same button works on the
- * white menu, the amber Plans header and the navy Support header.
+ * menu, the accent Plans header and the ink Support header.
  * The focus ring uses currentColor for the same reason.
  */
 
@@ -77,7 +88,7 @@
   color: inherit;
   background: transparent;
   border: var(--lumen-border-width-thin) solid transparent;
-  border-radius: var(--lumen-radius-md);
+  border-radius: var(--lumen-radius-pill);
   cursor: pointer;
 }
 

@@ -1,4 +1,5 @@
 import { AgentAvatar } from '../MessageBubble/AgentAvatar';
+import { AlertIcon, RetryIcon } from '../icons/icons';
 import '../MessageBubble/MessageBubble.css';
 import '../shared/shared.css';
 import './AgentError.css';
@@ -22,14 +23,15 @@ export function AgentError({ onTryAgain, contactHref }: AgentErrorProps) {
       <div className="lumen-msg__body">
         <div className="lumen-msg__bubble lumen-agent-error">
           <p className="lumen-agent-error__title">
-            <span className="lumen-agent-error__icon" aria-hidden="true">
-              !
+            <span className="lumen-agent-error__icon">
+              <AlertIcon />
             </span>
             Something went wrong on our side.
           </p>
           <p className="lumen-agent-error__text">You can try again, or contact our team for help.</p>
           <div className="lumen-agent-error__actions">
             <button type="button" className="lumen-action lumen-action--neutral" onClick={onTryAgain}>
+              <RetryIcon />
               Try again
             </button>
             <a className="lumen-link" href={contactHref}>

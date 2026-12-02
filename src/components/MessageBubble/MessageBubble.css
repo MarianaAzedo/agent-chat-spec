@@ -1,5 +1,5 @@
 /*
- * MessageBubble — uses only tokens from src/tokens.css.
+ * MessageBubble — uses only tokens from src/tokens.css. Ratios: light / dark.
  * Bubbles are <li> elements; render them inside MessageList (or another <ul>).
  * Buttons and screen-reader text come from ../shared/shared.css.
  *
@@ -12,7 +12,7 @@
 .lumen-msg {
   display: flex;
   align-items: flex-end;
-  gap: var(--lumen-space-2);
+  gap: var(--lumen-space-3);
   font-family: var(--lumen-font-family);
 }
 
@@ -28,7 +28,7 @@
 .lumen-msg__body {
   display: flex;
   flex-direction: column;
-  gap: var(--lumen-space-1);
+  gap: var(--lumen-space-2);
   max-width: 75%;
   min-width: 0; /* lets flex children shrink so long words can wrap */
 }
@@ -54,12 +54,14 @@
   word-break: break-word;
 }
 
+/* Customer: white on ink 17.73 (light) / ink on accent-soft 13.77 (dark) */
 .lumen-msg--customer .lumen-msg__bubble {
-  background: var(--lumen-color-brand-navy);
-  color: var(--lumen-color-on-brand-navy);
+  background: var(--lumen-color-customer);
+  color: var(--lumen-color-on-customer);
   border-end-end-radius: var(--lumen-radius-sm); /* "tail" corner */
 }
 
+/* Agent: ink on surface 17.73 / 14.71, with a decorative 1px line */
 .lumen-msg--agent .lumen-msg__bubble {
   background: var(--lumen-color-surface);
   color: var(--lumen-color-text);
@@ -69,36 +71,43 @@
 
 /* ---------- Avatar ---------- */
 
+/* Default: on-primary on primary 17.73 / 15.14 */
 .lumen-msg__avatar {
   flex: none;
+  box-sizing: border-box;
   width: var(--lumen-space-8);
   height: var(--lumen-space-8);
   border-radius: var(--lumen-radius-pill);
-  background: var(--lumen-color-brand-navy);
-  color: var(--lumen-color-on-brand-navy);
+  border: var(--lumen-border-width-thin) solid transparent;
+  background: var(--lumen-color-primary);
+  color: var(--lumen-color-on-primary);
   display: grid;
   place-items: center;
+  font-family: var(--lumen-font-family-display);
   font-size: var(--lumen-font-size-sm);
   font-weight: var(--lumen-font-weight-bold);
   line-height: 1;
 }
 
-/* Lumen Plans: navy icon on amber 9.17:1. (Support and default use the navy above.) */
+/* Lumen Plans: on accent 5.18 / 7.18 */
 .lumen-msg__avatar--sales {
   background: var(--lumen-color-assistant-sales);
   color: var(--lumen-color-on-assistant-sales);
 }
 
+/* Lumen Support: 17.73 / 14.71. The line keeps the circle visible on dark paper. */
 .lumen-msg__avatar--support {
   background: var(--lumen-color-assistant-support);
   color: var(--lumen-color-on-assistant-support);
+  border-color: var(--lumen-color-border);
 }
 
-/* ---------- Meta (timestamp + status) ---------- */
+/* ---------- Meta (timestamp + status): small mono label, muted on paper 5.64 / 7.15 ---------- */
 
 .lumen-msg__meta {
   display: flex;
   gap: var(--lumen-space-2);
+  font-family: var(--lumen-font-family-mono);
   font-size: var(--lumen-font-size-xs);
   line-height: var(--lumen-line-height-normal);
   color: var(--lumen-color-muted);
@@ -111,14 +120,14 @@
   gap: var(--lumen-space-2);
 }
 
-/* ---------- Failed ---------- */
+/* ---------- Failed: error on paper 6.13 / 6.67 ---------- */
 
 .lumen-msg__error {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--lumen-space-2);
+  gap: var(--lumen-space-3);
   font-size: var(--lumen-font-size-sm);
   line-height: var(--lumen-line-height-normal);
   color: var(--lumen-color-error);

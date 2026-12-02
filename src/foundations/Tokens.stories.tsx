@@ -1,185 +1,307 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { contrastRatio } from './contrast';
 
 /* ------------------------------------------------------------------ */
-/* Token definitions: which CSS variable, and what it is checked against */
+/* Token definitions: each colour and every pair it is used in          */
 /* ------------------------------------------------------------------ */
+
+type Check = {
+  /** The other colour in the pair */
+  against: string;
+  /** 4.5 for text, 3 for UI boundaries and focus rings (WCAG 1.4.11) */
+  minimum: 4.5 | 3;
+};
 
 type ColorToken = {
   name: string;
   variable: string;
-  /** The color this one is paired with for the contrast check */
-  pairedWith: string;
-  /** Which side of the pair this token is on, for the preview */
-  role: 'background' | 'foreground';
-  /** 4.5 for normal text, 3 for UI outlines (WCAG 1.4.11) */
-  minimum: 4.5 | 3;
+  /** Background tokens preview text on top; foreground tokens preview on a background */
+  role: 'background' | 'foreground' | 'line';
   usage: string;
+  checks: Check[];
 };
 
+const T = (n: string) => `--lumen-color-${n}`;
+
 const colors: ColorToken[] = [
-  { name: 'Brand navy', variable: '--lumen-color-brand-navy', pairedWith: '--lumen-color-on-brand-navy', role: 'background', minimum: 4.5, usage: 'Primary brand fill, white text on top' },
-  { name: 'Accent', variable: '--lumen-color-accent', pairedWith: '--lumen-color-on-accent', role: 'background', minimum: 4.5, usage: 'Highlight fill, navy text on top. Never as text on white' },
-  { name: 'Surface', variable: '--lumen-color-surface', pairedWith: '--lumen-color-text', role: 'background', minimum: 4.5, usage: 'Page and card background' },
-  { name: 'Text', variable: '--lumen-color-text', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 4.5, usage: 'Default body text on surface' },
-  { name: 'Muted', variable: '--lumen-color-muted', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 4.5, usage: 'Secondary text on surface' },
-  { name: 'Border', variable: '--lumen-color-border', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 3, usage: 'Input and card outlines (non-text, 3:1)' },
-  { name: 'Success', variable: '--lumen-color-success', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 4.5, usage: 'Success text on surface, or fill with white text' },
-  { name: 'Error', variable: '--lumen-color-error', pairedWith: '--lumen-color-surface', role: 'foreground', minimum: 4.5, usage: 'Error text on surface, or fill with white text' },
-  { name: 'Assistant: Lumen Plans', variable: '--lumen-color-assistant-sales', pairedWith: '--lumen-color-on-assistant-sales', role: 'background', minimum: 4.5, usage: 'Sales assistant header and avatar (alias of Accent)' },
-  { name: 'Assistant: Lumen Support', variable: '--lumen-color-assistant-support', pairedWith: '--lumen-color-on-assistant-support', role: 'background', minimum: 4.5, usage: 'Support assistant header and avatar (alias of Brand navy)' },
+  { name: 'Paper', variable: T('paper'), role: 'background', usage: 'Page and conversation background', checks: [{ against: T('text'), minimum: 4.5 }, { against: T('muted'), minimum: 4.5 }] },
+  { name: 'Surface', variable: T('surface'), role: 'background', usage: 'Cards, agent bubbles, dialogs, input bar', checks: [{ against: T('text'), minimum: 4.5 }, { against: T('muted'), minimum: 4.5 }] },
+  { name: 'Text (ink)', variable: T('text'), role: 'foreground', usage: 'Body text and headings', checks: [{ against: T('paper'), minimum: 4.5 }, { against: T('surface'), minimum: 4.5 }] },
+  { name: 'Muted', variable: T('muted'), role: 'foreground', usage: 'Secondary text, timestamps, labels', checks: [{ against: T('paper'), minimum: 4.5 }, { against: T('surface'), minimum: 4.5 }, { against: T('accent-soft'), minimum: 4.5 }] },
+  { name: 'Border (line)', variable: T('border'), role: 'line', usage: 'Decorative only: dividers, bubble and card edges. No minimum', checks: [] },
+  { name: 'Border strong', variable: T('border-strong'), role: 'line', usage: 'Edges that identify a control: the message field, outlined buttons', checks: [{ against: T('paper'), minimum: 3 }, { against: T('surface'), minimum: 3 }] },
+  { name: 'Accent', variable: T('accent'), role: 'background', usage: 'Lumen Plans, links underline, focus ring', checks: [{ against: T('on-accent'), minimum: 4.5 }, { against: T('surface'), minimum: 4.5 }] },
+  { name: 'Accent soft', variable: T('accent-soft'), role: 'background', usage: 'Case number block; customer bubble in dark', checks: [{ against: T('on-accent-soft'), minimum: 4.5 }, { against: T('muted'), minimum: 4.5 }] },
+  { name: 'Primary', variable: T('primary'), role: 'background', usage: 'Launcher and Send', checks: [{ against: T('on-primary'), minimum: 4.5 }] },
+  { name: 'Focus', variable: T('focus'), role: 'foreground', usage: 'Keyboard focus ring (3:1 against what it sits on)', checks: [{ against: T('paper'), minimum: 3 }, { against: T('surface'), minimum: 3 }] },
+  { name: 'Customer bubble', variable: T('customer'), role: 'background', usage: 'Messages the customer sends', checks: [{ against: T('on-customer'), minimum: 4.5 }] },
+  { name: 'Assistant: Lumen Plans', variable: T('assistant-sales'), role: 'background', usage: 'Sales header, avatar and menu icon', checks: [{ against: T('on-assistant-sales'), minimum: 4.5 }] },
+  { name: 'Assistant: Lumen Support', variable: T('assistant-support'), role: 'background', usage: 'Support header, avatar and menu icon', checks: [{ against: T('on-assistant-support'), minimum: 4.5 }] },
+  { name: 'Success', variable: T('success'), role: 'foreground', usage: 'Success text, or fill with on-status text', checks: [{ against: T('surface'), minimum: 4.5 }, { against: T('on-status'), minimum: 4.5 }] },
+  { name: 'Error', variable: T('error'), role: 'foreground', usage: 'Error text, or fill with on-status text', checks: [{ against: T('paper'), minimum: 4.5 }, { against: T('surface'), minimum: 4.5 }, { against: T('on-status'), minimum: 4.5 }] },
 ];
 
-const typeScale = [
-  { name: '3xl', variable: '--lumen-font-size-3xl', px: 40, weight: 700, lineHeight: 'tight' },
-  { name: '2xl', variable: '--lumen-font-size-2xl', px: 32, weight: 700, lineHeight: 'tight' },
-  { name: 'xl', variable: '--lumen-font-size-xl', px: 24, weight: 700, lineHeight: 'tight' },
-  { name: 'lg', variable: '--lumen-font-size-lg', px: 20, weight: 500, lineHeight: 'normal' },
-  { name: 'md', variable: '--lumen-font-size-md', px: 16, weight: 400, lineHeight: 'normal' },
-  { name: 'sm', variable: '--lumen-font-size-sm', px: 14, weight: 400, lineHeight: 'normal' },
-  { name: 'xs', variable: '--lumen-font-size-xs', px: 12, weight: 400, lineHeight: 'normal' },
+const fonts = [
+  { name: 'Display', variable: '--lumen-font-family-display', family: 'Familjen Grotesk', usage: 'Headings and assistant names', sample: 'Lumen Plans', weight: 700 },
+  { name: 'Body', variable: '--lumen-font-family', family: 'Atkinson Hyperlegible', usage: 'Body text and messages', sample: 'Hi, I can help you compare plans or switch to Lumen.', weight: 400 },
+  { name: 'Mono', variable: '--lumen-font-family-mono', family: 'IBM Plex Mono', usage: 'Case numbers and small labels', sample: 'Case number 00482913', weight: 500 },
 ] as const;
 
-/* ------------------------------------------------------------------ */
-/* Helpers                                                             */
-/* ------------------------------------------------------------------ */
+const typeScale = [
+  { name: '3xl', variable: '--lumen-font-size-3xl', px: 40, lineHeight: 'tight', display: true },
+  { name: '2xl', variable: '--lumen-font-size-2xl', px: 32, lineHeight: 'tight', display: true },
+  { name: 'xl', variable: '--lumen-font-size-xl', px: 24, lineHeight: 'tight', display: true },
+  { name: 'lg', variable: '--lumen-font-size-lg', px: 20, lineHeight: 'tight', display: true },
+  { name: 'md', variable: '--lumen-font-size-md', px: 16, lineHeight: 'normal', display: false },
+  { name: 'sm', variable: '--lumen-font-size-sm', px: 14, lineHeight: 'normal', display: false },
+  { name: 'xs', variable: '--lumen-font-size-xs', px: 12, lineHeight: 'normal', display: false },
+] as const;
 
-/** Reads the current values of CSS variables from :root after mount. */
-function useCssVars(names: string[]): Record<string, string> {
-  const [values, setValues] = useState<Record<string, string>>({});
+const radii = [
+  { name: 'lg', variable: '--lumen-radius-lg', usage: 'Bubbles and cards (14px)' },
+  { name: 'xl', variable: '--lumen-radius-xl', usage: 'Window and bottom sheet (18px)' },
+  { name: 'pill', variable: '--lumen-radius-pill', usage: 'Buttons and the launcher' },
+] as const;
+
+type Theme = 'light' | 'dark';
+type Vars = Record<string, string>;
+
+const ALL_VARS = [...new Set(colors.flatMap((c) => [c.variable, ...c.checks.map((k) => k.against)]))];
+
+/**
+ * Reads the colour tokens for both themes from two hidden probe elements,
+ * one with data-theme="light" and one with data-theme="dark". The page around
+ * them follows the toolbar theme; the values shown don't.
+ */
+function useThemeVars(): { probes: React.ReactNode; vars: Record<Theme, Vars> } {
+  const light = useRef<HTMLDivElement>(null);
+  const dark = useRef<HTMLDivElement>(null);
+  const [vars, setVars] = useState<Record<Theme, Vars>>({ light: {}, dark: {} });
+
   useLayoutEffect(() => {
-    const styles = getComputedStyle(document.documentElement);
-    setValues(Object.fromEntries(names.map((n) => [n, styles.getPropertyValue(n).trim()])));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const read = (el: HTMLElement | null) => {
+      if (!el) return {};
+      const s = getComputedStyle(el);
+      return Object.fromEntries(ALL_VARS.map((n) => [n, s.getPropertyValue(n).trim()]));
+    };
+    setVars({ light: read(light.current), dark: read(dark.current) });
   }, []);
-  return values;
+
+  const probes = (
+    <>
+      <div ref={light} data-theme="light" hidden />
+      <div ref={dark} data-theme="dark" hidden />
+    </>
+  );
+  return { probes, vars };
 }
 
-const labelFor = (variable: string) => colors.find((c) => c.variable === variable)?.name ?? variable.replace('--lumen-color-', '');
+const nameOf = (variable: string) => colors.find((c) => c.variable === variable)?.name ?? variable.replace('--lumen-color-', '');
 
 /* ------------------------------------------------------------------ */
 /* Components                                                          */
 /* ------------------------------------------------------------------ */
 
-function Swatch({ token, vars }: { token: ColorToken; vars: Record<string, string> }) {
-  const self = vars[token.variable] ?? '';
-  const pair = vars[token.pairedWith] ?? '';
-  const ratio = self && pair ? contrastRatio(self, pair) : null;
-  const passes = ratio !== null && ratio >= token.minimum;
+const mono: CSSProperties = { fontFamily: 'var(--lumen-font-family-mono)', fontSize: 'var(--lumen-font-size-xs)' };
 
-  const bg = token.role === 'background' ? self : pair;
-  const fg = token.role === 'background' ? pair : self;
-  const isBorder = token.minimum === 3;
+function ThemeHalf({ token, theme, vars }: { token: ColorToken; theme: Theme; vars: Vars }) {
+  const self = vars[token.variable] ?? '';
+  const first = token.checks[0] ? vars[token.checks[0].against] ?? '' : '';
+
+  // Preview: text on the colour, the colour as text, or a line drawn in the colour
+  const previewBg = token.role === 'background' ? self : first || vars[T('surface')];
+  const previewFg = token.role === 'background' ? first : self;
 
   return (
-    <figure style={{ margin: 0, border: '1px solid var(--lumen-color-border)', borderRadius: 'var(--lumen-radius-lg)', overflow: 'hidden', background: 'var(--lumen-color-surface)' }}>
+    <div style={{ display: 'grid', gap: 'var(--lumen-space-2)', minWidth: 0 }}>
       <div
         style={{
-          height: 112,
-          background: bg,
-          color: fg,
+          height: 88,
+          borderRadius: 'var(--lumen-radius-md)',
+          background: previewBg,
+          color: previewFg,
+          border: `1px solid ${vars[T('border')] ?? 'transparent'}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          fontFamily: 'var(--lumen-font-family-display)',
           fontSize: 'var(--lumen-font-size-2xl)',
           fontWeight: 700,
         }}
       >
-        {isBorder ? (
-          <div style={{ width: 120, height: 48, border: `2px solid ${fg}`, borderRadius: 'var(--lumen-radius-md)' }} aria-hidden />
+        {token.role === 'line' ? (
+          <div aria-hidden style={{ width: '60%', height: 40, border: `1px solid ${self}`, borderRadius: 'var(--lumen-radius-lg)' }} />
         ) : (
           'Aa'
         )}
       </div>
-      <figcaption style={{ padding: 'var(--lumen-space-4)', display: 'grid', gap: 'var(--lumen-space-1)' }}>
-        <strong style={{ fontSize: 'var(--lumen-font-size-md)' }}>{token.name}</strong>
-        <code style={{ fontSize: 'var(--lumen-font-size-xs)', color: 'var(--lumen-color-muted)' }}>{token.variable}</code>
-        <span style={{ fontSize: 'var(--lumen-font-size-sm)' }}>{self.toUpperCase() || '—'}</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--lumen-space-2)' }}>
+        <span style={{ ...mono, fontWeight: 500 }}>{theme === 'light' ? 'Light' : 'Dark'}</span>
+        <span style={mono}>{self.toUpperCase() || '—'}</span>
+      </div>
+      {token.checks.length === 0 ? (
+        <span style={{ fontSize: 'var(--lumen-font-size-xs)', color: 'var(--lumen-color-muted)' }}>Decorative, not checked</span>
+      ) : (
+        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--lumen-space-1)' }}>
+          {token.checks.map((c) => {
+            const other = vars[c.against] ?? '';
+            const ratio = self && other ? contrastRatio(self, other) : null;
+            const passes = ratio !== null && ratio >= c.minimum;
+            return (
+              <li key={c.against} style={{ display: 'flex', alignItems: 'center', gap: 'var(--lumen-space-2)', flexWrap: 'wrap', fontSize: 'var(--lumen-font-size-xs)' }}>
+                <span
+                  style={{
+                    ...mono,
+                    fontWeight: 500,
+                    whiteSpace: 'nowrap',
+                    padding: '1px var(--lumen-space-2)',
+                    borderRadius: 'var(--lumen-radius-pill)',
+                    background: passes ? 'var(--lumen-color-success)' : 'var(--lumen-color-error)',
+                    color: 'var(--lumen-color-on-status)',
+                  }}
+                >
+                  {ratio ? `${ratio.toFixed(2)}:1` : '—'} {passes ? 'pass' : 'fail'}
+                </span>
+                <span style={{ color: 'var(--lumen-color-muted)' }}>
+                  vs {nameOf(c.against)} · min {c.minimum}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function ColorCard({ token, vars }: { token: ColorToken; vars: Record<Theme, Vars> }) {
+  return (
+    <figure
+      style={{
+        margin: 0,
+        padding: 'var(--lumen-space-5)',
+        display: 'grid',
+        gap: 'var(--lumen-space-4)',
+        background: 'var(--lumen-color-surface)',
+        border: '1px solid var(--lumen-color-border)',
+        borderRadius: 'var(--lumen-radius-lg)',
+      }}
+    >
+      <figcaption style={{ display: 'grid', gap: 'var(--lumen-space-1)' }}>
+        <strong style={{ fontFamily: 'var(--lumen-font-family-display)', fontSize: 'var(--lumen-font-size-md)' }}>{token.name}</strong>
+        <code style={{ ...mono, color: 'var(--lumen-color-muted)' }}>{token.variable}</code>
         <span style={{ fontSize: 'var(--lumen-font-size-sm)', color: 'var(--lumen-color-muted)' }}>{token.usage}</span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--lumen-space-2)', marginTop: 'var(--lumen-space-2)' }}>
-          <span style={{ fontSize: 'var(--lumen-font-size-lg)', fontWeight: 700 }}>{ratio ? `${ratio.toFixed(2)}:1` : '—'}</span>
-          <span
-            style={{
-              fontSize: 'var(--lumen-font-size-xs)',
-              fontWeight: 700,
-              padding: '2px var(--lumen-space-2)',
-              borderRadius: 'var(--lumen-radius-pill)',
-              background: passes ? 'var(--lumen-color-success)' : 'var(--lumen-color-error)',
-              color: 'var(--lumen-color-on-status)',
-            }}
-          >
-            {passes ? 'AA pass' : 'AA fail'} · min {token.minimum}:1
-          </span>
-        </div>
-        <span style={{ fontSize: 'var(--lumen-font-size-xs)', color: 'var(--lumen-color-muted)' }}>
-          vs {labelFor(token.pairedWith)} ({(pair || '—').toUpperCase()})
-        </span>
       </figcaption>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--lumen-space-4)' }}>
+        <ThemeHalf token={token} theme="light" vars={vars.light} />
+        <ThemeHalf token={token} theme="dark" vars={vars.dark} />
+      </div>
     </figure>
   );
 }
 
-function TokensPage() {
-  const vars = useCssVars([...new Set(colors.flatMap((c) => [c.variable, c.pairedWith]))]);
+const h2: CSSProperties = {
+  fontFamily: 'var(--lumen-font-family-display)',
+  fontSize: 'var(--lumen-font-size-xl)',
+  lineHeight: 'var(--lumen-line-height-tight)',
+  letterSpacing: '-0.01em',
+  margin: 'var(--lumen-space-12) 0 var(--lumen-space-5)',
+};
 
-  const h2 = { fontSize: 'var(--lumen-font-size-xl)', lineHeight: 'var(--lumen-line-height-tight)', margin: 'var(--lumen-space-10) 0 var(--lumen-space-4)' };
+const row: CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 200px) minmax(0, 1fr)',
+  alignItems: 'baseline',
+  gap: 'var(--lumen-space-4)',
+  padding: 'var(--lumen-space-4) 0',
+  borderTop: '1px solid var(--lumen-color-border)',
+};
+
+function Label({ name, variable, note }: { name: string; variable: string; note: string }) {
+  return (
+    <div style={{ display: 'grid', gap: 2, minWidth: 0 }}>
+      <strong style={{ fontSize: 'var(--lumen-font-size-sm)' }}>{name}</strong>
+      <code style={{ ...mono, color: 'var(--lumen-color-muted)', overflowWrap: 'anywhere' }}>{variable}</code>
+      <span style={{ fontSize: 'var(--lumen-font-size-xs)', color: 'var(--lumen-color-muted)' }}>{note}</span>
+    </div>
+  );
+}
+
+function TokensPage() {
+  const { probes, vars } = useThemeVars();
 
   return (
     <div
       style={{
         fontFamily: 'var(--lumen-font-family)',
         color: 'var(--lumen-color-text)',
-        background: 'var(--lumen-color-surface)',
+        background: 'var(--lumen-color-paper)',
         lineHeight: 'var(--lumen-line-height-normal)',
-        padding: 'var(--lumen-space-8)',
-        maxWidth: 1100,
+        padding: 'clamp(var(--lumen-space-4), 5vw, var(--lumen-space-12))',
+        minHeight: '100vh',
+        boxSizing: 'border-box',
       }}
     >
-      <h1 style={{ fontSize: 'var(--lumen-font-size-3xl)', lineHeight: 'var(--lumen-line-height-tight)', margin: 0 }}>Lumen Energy tokens</h1>
-      <p style={{ color: 'var(--lumen-color-muted)', marginTop: 'var(--lumen-space-2)' }}>
-        Values are read live from <code>src/tokens.css</code>. Contrast follows WCAG 2.2: 4.5:1 for text, 3:1 for UI outlines.
-      </p>
+      {probes}
+      <div style={{ maxWidth: 1120 }}>
+        <h1 style={{ fontFamily: 'var(--lumen-font-family-display)', fontSize: 'var(--lumen-font-size-3xl)', lineHeight: 'var(--lumen-line-height-tight)', letterSpacing: '-0.02em', margin: 0 }}>
+          Lumen Energy tokens
+        </h1>
+        <p style={{ color: 'var(--lumen-color-muted)', marginTop: 'var(--lumen-space-3)', maxWidth: 680 }}>
+          Values are read live from <code style={mono}>src/tokens.css</code> for both themes, whichever theme this page is shown in. Contrast follows WCAG 2.2: 4.5:1 for text, 3:1 for control edges and focus rings.
+        </p>
 
-      <h2 style={h2}>Color</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 'var(--lumen-space-4)' }}>
-        {colors.map((c) => (
-          <Swatch key={c.variable} token={c} vars={vars} />
-        ))}
-      </div>
+        <h2 style={h2}>Colour</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))', gap: 'var(--lumen-space-4)' }}>
+          {colors.map((c) => (
+            <ColorCard key={c.variable} token={c} vars={vars} />
+          ))}
+        </div>
 
-      <h2 style={h2}>Type scale</h2>
-      <div style={{ display: 'grid' }}>
-        {typeScale.map((t) => (
-          <div
-            key={t.name}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '180px 1fr',
-              alignItems: 'baseline',
-              gap: 'var(--lumen-space-4)',
-              padding: 'var(--lumen-space-4) 0',
-              borderTop: '1px solid var(--lumen-color-border)',
-            }}
-          >
-            <div style={{ display: 'grid', gap: 2 }}>
-              <strong style={{ fontSize: 'var(--lumen-font-size-sm)' }}>{t.name}</strong>
-              <code style={{ fontSize: 'var(--lumen-font-size-xs)', color: 'var(--lumen-color-muted)' }}>{t.variable}</code>
-              <span style={{ fontSize: 'var(--lumen-font-size-xs)', color: 'var(--lumen-color-muted)' }}>
-                {t.px}px / {t.px / 16}rem · weight {t.weight} · line-height {t.lineHeight}
+        <h2 style={h2}>Typefaces</h2>
+        <div>
+          {fonts.map((f) => (
+            <div key={f.name} style={row}>
+              <Label name={`${f.name}: ${f.family}`} variable={f.variable} note={f.usage} />
+              <span style={{ fontFamily: `var(${f.variable})`, fontSize: 'var(--lumen-font-size-xl)', fontWeight: f.weight, lineHeight: 'var(--lumen-line-height-tight)' }}>{f.sample}</span>
+            </div>
+          ))}
+        </div>
+
+        <h2 style={h2}>Type scale</h2>
+        <div>
+          {typeScale.map((t) => (
+            <div key={t.name} style={row}>
+              <Label name={t.name} variable={t.variable} note={`${t.px}px / ${t.px / 16}rem · ${t.display ? 'Display' : 'Body'} · line-height ${t.lineHeight}`} />
+              <span
+                style={{
+                  fontFamily: t.display ? 'var(--lumen-font-family-display)' : 'var(--lumen-font-family)',
+                  fontSize: `var(${t.variable})`,
+                  fontWeight: t.display ? 700 : 400,
+                  lineHeight: `var(--lumen-line-height-${t.lineHeight})`,
+                  letterSpacing: t.display ? '-0.01em' : undefined,
+                }}
+              >
+                Clean power, clearly priced
               </span>
             </div>
-            <span
-              style={{
-                fontSize: `var(${t.variable})`,
-                fontWeight: t.weight,
-                lineHeight: `var(--lumen-line-height-${t.lineHeight})`,
-              }}
-            >
-              Clean power, clearly priced
-            </span>
+          ))}
+        </div>
+
+        <h2 style={h2}>Radius and elevation</h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--lumen-space-6)' }}>
+          {radii.map((r) => (
+            <div key={r.name} style={{ display: 'grid', gap: 'var(--lumen-space-3)', width: 180 }}>
+              <div style={{ height: 72, background: 'var(--lumen-color-surface)', border: '1px solid var(--lumen-color-border-strong)', borderRadius: `var(${r.variable})` }} aria-hidden />
+              <Label name={r.name} variable={r.variable} note={r.usage} />
+            </div>
+          ))}
+          <div style={{ display: 'grid', gap: 'var(--lumen-space-3)', width: 180 }}>
+            <div style={{ height: 72, background: 'var(--lumen-color-surface)', borderRadius: 'var(--lumen-radius-lg)', boxShadow: 'var(--lumen-shadow-floating)', border: '1px solid var(--lumen-color-border)' }} aria-hidden />
+            <Label name="Floating shadow" variable="--lumen-shadow-floating" note="Launcher, window and popover only" />
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );

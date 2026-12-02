@@ -1,4 +1,4 @@
-/* CaseHandoff — uses only tokens from src/tokens.css. */
+/* CaseHandoff — uses only tokens from src/tokens.css. Ratios: light / dark. */
 
 .lumen-msg--agent .lumen-case {
   white-space: normal;
@@ -10,35 +10,39 @@
   margin: 0;
 }
 
-/* The case number box: the most prominent thing in the message */
+/* The case number block: tinted accent-soft, the most prominent thing in the message */
 .lumen-case__number {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--lumen-space-3);
-  padding: var(--lumen-space-3) var(--lumen-space-4);
-  border: var(--lumen-border-width-thin) solid var(--lumen-color-border);
+  padding: var(--lumen-space-4);
   border-radius: var(--lumen-radius-md);
+  background: var(--lumen-color-accent-soft);
+  color: var(--lumen-color-on-accent-soft);
 }
 
 .lumen-case__number-text {
   display: grid;
+  gap: var(--lumen-space-1);
   min-width: 0;
 }
 
-/* Muted on surface 5.89:1 */
+/* Small mono label: muted on accent-soft 5.28 / 6.21 */
 .lumen-case__label {
-  font-size: var(--lumen-font-size-sm);
+  font-family: var(--lumen-font-family-mono);
+  font-size: var(--lumen-font-size-xs);
   color: var(--lumen-color-muted);
 }
 
-/* Navy on surface 16.52:1 */
+/* Ink on accent-soft 15.49 / 13.77 */
 .lumen-case__value {
+  font-family: var(--lumen-font-family-mono);
   font-size: var(--lumen-font-size-xl);
   line-height: var(--lumen-line-height-tight);
-  font-weight: var(--lumen-font-weight-bold);
+  font-weight: var(--lumen-font-weight-medium);
+  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
-  color: var(--lumen-color-brand-navy);
   overflow-wrap: anywhere;
 }

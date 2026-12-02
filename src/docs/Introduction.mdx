@@ -23,7 +23,7 @@ Engineers picking up these components to build the real chat. Use it to see exac
 | Section | What's there |
 | --- | --- |
 | [Decisions](?path=/docs/decisions--docs) | Why things work the way they do, and the trade-offs. Read this first. |
-| [Foundations / Tokens](?path=/story/foundations-tokens--tokens) | Colours (with live contrast ratios), type scale. Everything else uses only these tokens. |
+| [Foundations / Tokens](?path=/story/foundations-tokens--tokens) | Colours for light and dark themes (with live contrast ratios), typefaces, type scale. Everything else uses only these tokens. |
 | Chat / MessageBubble | One message: customer or agent, sending, failed, streaming. |
 | Chat / MessageList | The conversation and every agent state: thinking, streaming, stopped, clarifying question, error, case handoff. Includes a live demo that shows what a screen reader hears. |
 | Chat / ChatWindow | The full window for each assistant: Lumen Plans (sales) and Lumen Support. |
@@ -36,6 +36,8 @@ Engineers picking up these components to build the real chat. Use it to see exac
 - **Actions**: callbacks the component fired (Retry, Stop, Close…).
 - **Interactions**: the steps of an automated story, pass or fail.
 - **Accessibility**: automated checks (axe) for the story on screen.
+
+The **Theme** menu in the toolbar switches stories between light and dark. "System" follows your device setting. These docs pages stay light.
 
 ## Where things live in the code
 

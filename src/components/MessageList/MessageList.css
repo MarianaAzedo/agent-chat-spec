@@ -4,13 +4,15 @@
   position: relative; /* contains the visually hidden live region */
 }
 
+/* The conversation sits on paper; agent bubbles are surface cards on top */
 .lumen-message-list {
   list-style: none;
   margin: 0;
-  padding: var(--lumen-space-4);
+  padding: var(--lumen-space-6) var(--lumen-space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--lumen-space-4);
-  background: var(--lumen-color-surface);
+  gap: var(--lumen-space-5);
+  background: var(--lumen-color-paper);
+  color: var(--lumen-color-text);
   font-family: var(--lumen-font-family);
 }

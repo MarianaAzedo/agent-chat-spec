@@ -1,50 +1,139 @@
 /*
  * Lumen Energy — design tokens
  *
- * Contrast ratios (WCAG 2.2) are noted next to each color.
- * AA requires 4.5:1 for normal text, 3:1 for large text and UI outlines.
+ * Two themes: light (default) and dark. Dark follows prefers-color-scheme,
+ * unless an ancestor sets data-theme="light" or data-theme="dark"
+ * (the Storybook toolbar does this on <html>; the Tokens page on each panel).
+ *
+ * Every colour token is declared in full in each theme block. Aliases such as
+ * --lumen-color-assistant-sales are repeated too: a custom property that uses
+ * var() is resolved where it is declared, so it must be re-declared per theme.
+ *
+ * Contrast ratios (WCAG 2.2) are noted as light / dark.
+ * AA: 4.5:1 for text, 3:1 for UI component boundaries and focus rings.
  */
 
+/* ======================= Light theme ======================= */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --lumen-color-paper: #f7f7f5;   /* page and conversation background */
+  --lumen-color-surface: #ffffff; /* cards, agent bubbles, dialogs */
+
+  /* Text. Ink on paper 16.53, on surface 17.73 */
+  --lumen-color-text: #121826;
+  /* Muted. On paper 5.64, on surface 6.05, on accent-soft 5.28 */
+  --lumen-color-muted: #5b6372;
+
+  /* Lines. border is decorative (1.29 on surface): dividers, bubble edges.
+     border-strong outlines controls that need 3:1 (WCAG 1.4.11): 3.19 paper, 3.43 surface */
+  --lumen-color-border: #e2e3e0;
+  --lumen-color-border-strong: #858b96;
+
+  /* Accent. White on accent 5.18; accent as text on surface 5.18, on paper 4.83 */
+  --lumen-color-accent: #c2410c;
+  --lumen-color-on-accent: #ffffff;
+  /* Accent-soft tint. Ink on it 15.49 */
+  --lumen-color-accent-soft: #fbede5;
+  --lumen-color-on-accent-soft: #121826;
+
+  /* Primary fill (launcher, Send). White on ink 17.73 */
+  --lumen-color-primary: #121826;
+  --lumen-color-on-primary: #ffffff;
+
+  /* Focus ring: accent. On paper 4.83, on surface 5.18 */
+  --lumen-color-focus: #c2410c;
+
+  /* Status. Error on paper 6.13, surface 6.57; success on surface 5.35 */
+  --lumen-color-success: #1e7a46;
+  --lumen-color-error: #b42318;
+  --lumen-color-on-status: #ffffff; /* white on error 6.57, on success 5.35 */
+
+  /* Customer bubble: white on ink 17.73 */
+  --lumen-color-customer: #121826;
+  --lumen-color-on-customer: #ffffff;
+
+  /* Assistants. Lumen Plans: white on accent 5.18. Lumen Support: white on ink 17.73 */
+  --lumen-color-assistant-sales: #c2410c;
+  --lumen-color-on-assistant-sales: #ffffff;
+  --lumen-color-assistant-support: #121826;
+  --lumen-color-on-assistant-support: #ffffff;
+
+  /* Scrim behind mobile sheets */
+  --lumen-color-scrim: rgb(18 24 38 / 0.5);
+}
+
+/* ======================= Dark theme ======================= */
+/* Declared twice: once for the system setting, once for an explicit choice. Keep them identical. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --lumen-color-paper: #111318;
+    --lumen-color-surface: #181b22;
+    --lumen-color-text: #ecedef;             /* paper 15.86, surface 14.71 */
+    --lumen-color-muted: #9aa1ae;            /* paper 7.15, surface 6.63, accent-soft 6.21 */
+    --lumen-color-border: #2a2e37;           /* decorative */
+    --lumen-color-border-strong: #6b7280;    /* paper 3.84, surface 3.56 */
+    --lumen-color-accent: #f08a5d;           /* ink #121826 on it 7.18; as text on surface 6.97 */
+    --lumen-color-on-accent: #121826;        /* white on it fails: 2.47 */
+    --lumen-color-accent-soft: #2b1e18;
+    --lumen-color-on-accent-soft: #ecedef;   /* 13.77 */
+    --lumen-color-primary: #ecedef;
+    --lumen-color-on-primary: #121826;       /* 15.14 */
+    --lumen-color-focus: #f08a5d;            /* paper 7.52, surface 6.97 */
+    --lumen-color-success: #5fc48a;          /* surface 8.00 */
+    --lumen-color-error: #f97066;            /* paper 6.67, surface 6.18 */
+    --lumen-color-on-status: #121826;        /* on error 6.36, on success 8.23 */
+    --lumen-color-customer: #2b1e18;         /* accent-soft */
+    --lumen-color-on-customer: #ecedef;      /* 13.77 */
+    --lumen-color-assistant-sales: #f08a5d;
+    --lumen-color-on-assistant-sales: #121826; /* 7.18 */
+    --lumen-color-assistant-support: #181b22;  /* surface */
+    --lumen-color-on-assistant-support: #ecedef; /* 14.71 */
+    --lumen-color-scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --lumen-color-paper: #111318;
+  --lumen-color-surface: #181b22;
+  --lumen-color-text: #ecedef;
+  --lumen-color-muted: #9aa1ae;
+  --lumen-color-border: #2a2e37;
+  --lumen-color-border-strong: #6b7280;
+  --lumen-color-accent: #f08a5d;
+  --lumen-color-on-accent: #121826;
+  --lumen-color-accent-soft: #2b1e18;
+  --lumen-color-on-accent-soft: #ecedef;
+  --lumen-color-primary: #ecedef;
+  --lumen-color-on-primary: #121826;
+  --lumen-color-focus: #f08a5d;
+  --lumen-color-success: #5fc48a;
+  --lumen-color-error: #f97066;
+  --lumen-color-on-status: #121826;
+  --lumen-color-customer: #2b1e18;
+  --lumen-color-on-customer: #ecedef;
+  --lumen-color-assistant-sales: #f08a5d;
+  --lumen-color-on-assistant-sales: #121826;
+  --lumen-color-assistant-support: #181b22;
+  --lumen-color-on-assistant-support: #ecedef;
+  --lumen-color-scrim: rgb(0 0 0 / 0.6);
+}
+
+/* ======================= Theme-independent ======================= */
+
 :root {
-  /* ---------- Color ---------- */
-
-  /* Brand navy: primary brand fill. Pair with white text — 16.52:1 */
-  --lumen-color-brand-navy: #0b1f3a;
-  --lumen-color-on-brand-navy: #ffffff;
-
-  /* Accent (amber): fill only, never as text on white. Pair with navy text — 9.17:1 */
-  --lumen-color-accent: #f5b700;
-  --lumen-color-on-accent: #0b1f3a;
-
-  /* Surface: page / card background */
-  --lumen-color-surface: #ffffff;
-
-  /* Text: default body text on surface — 15.63:1 */
-  --lumen-color-text: #14243a;
-
-  /* Muted: secondary text on surface — 5.89:1 */
-  --lumen-color-muted: #5a6578;
-
-  /* Border: input & card outlines on surface — 3.26:1 (non-text, needs 3:1) */
-  --lumen-color-border: #858fa1;
-
-  /* Status: usable as text on surface, or as fill with white text */
-  --lumen-color-success: #1e7a46; /* 5.35:1 */
-  --lumen-color-error: #c0262d;   /* 5.90:1 */
-  --lumen-color-on-status: #ffffff;
-
-  /* Assistants: each chat assistant has its own colour (aliases of brand colours) */
-  --lumen-color-assistant-sales: var(--lumen-color-accent);           /* Lumen Plans: navy on amber 9.17:1 */
-  --lumen-color-on-assistant-sales: var(--lumen-color-on-accent);
-  --lumen-color-assistant-support: var(--lumen-color-brand-navy);     /* Lumen Support: white on navy 16.52:1 */
-  --lumen-color-on-assistant-support: var(--lumen-color-on-brand-navy);
-
-  /* Scrim behind mobile sheets (brand navy at 50%) */
-  --lumen-color-scrim: rgb(11 31 58 / 0.5);
-
   /* ---------- Typography ---------- */
 
-  --lumen-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Loaded from Google Fonts (see .storybook/preview-head.html) */
+  --lumen-font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body, messages */
+  --lumen-font-family-display: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;     /* headings, assistant names */
+  --lumen-font-family-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;            /* case numbers, small labels */
 
   --lumen-font-weight-regular: 400;
   --lumen-font-weight-medium: 500;
@@ -79,11 +168,11 @@
   /* ---------- Radius ---------- */
 
   --lumen-radius-none: 0;
-  --lumen-radius-sm: 4px;
-  --lumen-radius-md: 8px;
-  --lumen-radius-lg: 12px;
-  --lumen-radius-xl: 16px;
-  --lumen-radius-pill: 9999px;
+  --lumen-radius-sm: 4px;      /* bubble "tail" corner */
+  --lumen-radius-md: 8px;      /* small blocks inside cards */
+  --lumen-radius-lg: 14px;     /* bubbles and cards */
+  --lumen-radius-xl: 18px;     /* chat window and bottom sheet */
+  --lumen-radius-pill: 9999px; /* buttons and the launcher */
 
   /* ---------- Border width ---------- */
 
@@ -92,7 +181,7 @@
 
   /* ---------- Elevation ---------- */
 
-  --lumen-shadow-raised: 0 2px 8px rgb(11 31 58 / 0.16);   /* launcher */
-  --lumen-shadow-overlay: 0 12px 32px rgb(11 31 58 / 0.24); /* menu, chat window */
-  --lumen-z-floating: 1000;                                 /* launcher + desktop chat window */
+  /* One soft shadow, for floating elements only: launcher, window, popover */
+  --lumen-shadow-floating: 0 20px 50px -30px rgb(18 24 38 / 0.35);
+  --lumen-z-floating: 1000; /* launcher + desktop chat window */
 }

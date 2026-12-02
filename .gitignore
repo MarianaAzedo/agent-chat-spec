@@ -35,3 +35,6 @@ storybook-static
 
 # Claude Code: keep shared config (launch.json), ignore personal settings
 .claude/settings.local.json
+
+# Screenshots for design review (not part of the spec)
+review/

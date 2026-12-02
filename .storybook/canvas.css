@@ -1,0 +1,6 @@
+/* Story canvas: the page behind each story uses the theme's paper and ink. */
+body.sb-show-main {
+  background: var(--lumen-color-paper);
+  color: var(--lumen-color-text);
+  font-family: var(--lumen-font-family);
+}

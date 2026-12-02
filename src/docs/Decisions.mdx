@@ -4,6 +4,7 @@ import { Meta } from '@storybook/blocks';
 
 <div
   role="note"
+  data-theme="light"
   style={{
     padding: 'var(--lumen-space-3) var(--lumen-space-4)',
     border: 'var(--lumen-border-width-thick) solid var(--lumen-color-accent)',
@@ -97,7 +98,7 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 
 ## 7. Separate colour, icon and name per assistant
 
-**Decision:** Lumen Plans is amber with a bolt icon. Lumen Support is navy with a headset. The name appears in the header, the avatar and every announcement ("Lumen Plans said…").
+**Decision:** Lumen Plans uses the accent colour with a lightning icon. Lumen Support uses ink with a headphones icon. The name appears in the header, the avatar and every announcement ("Lumen Plans said…").
 
 **Why:** Colour alone doesn't work for screen readers or people with colour vision deficiency, so name and icon carry it too.
 
@@ -135,7 +136,7 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 
 **Decision:** A message being sent shows "Sending…" under the bubble. The bubble stays at full strength.
 
-**Why:** Fading the bubble would lower its contrast (white on navy is 16.52:1 at full strength) and signal the state by appearance alone.
+**Why:** Fading the bubble would lower its contrast (white on ink is 17.73:1 at full strength) and signal the state by appearance alone.
 
 **Trade-off:** One more line of small text under each message while it sends.
 

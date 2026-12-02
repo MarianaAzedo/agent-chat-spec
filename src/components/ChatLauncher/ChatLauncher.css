@@ -1,6 +1,6 @@
 /* ChatLauncher — uses only tokens from src/tokens.css. */
 
-/* White on navy 16.52:1 */
+/* on-primary on primary 17.73 / 15.14 */
 .lumen-launcher {
   position: fixed;
   right: var(--lumen-space-6);
@@ -10,15 +10,15 @@
   align-items: center;
   gap: var(--lumen-space-2);
   height: var(--lumen-space-12);
-  padding: 0 var(--lumen-space-5);
-  font-family: var(--lumen-font-family);
+  padding: 0 var(--lumen-space-6) 0 var(--lumen-space-5);
+  font-family: var(--lumen-font-family-display);
   font-size: var(--lumen-font-size-md);
   font-weight: var(--lumen-font-weight-bold);
-  color: var(--lumen-color-on-brand-navy);
-  background: var(--lumen-color-brand-navy);
+  color: var(--lumen-color-on-primary);
+  background: var(--lumen-color-primary);
   border: 0;
   border-radius: var(--lumen-radius-pill);
-  box-shadow: var(--lumen-shadow-raised);
+  box-shadow: var(--lumen-shadow-floating);
   cursor: pointer;
 }
 
@@ -26,9 +26,9 @@
   display: none;
 }
 
-/* Navy ring with a gap, visible against the page */
+/* Accent ring with a gap, visible against the page */
 .lumen-launcher:focus-visible {
-  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-focus);
   outline-offset: var(--lumen-border-width-thick);
 }
 

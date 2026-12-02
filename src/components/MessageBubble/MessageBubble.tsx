@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { AgentAvatar } from './AgentAvatar';
 import { useAssistant } from '../assistant/assistantContext';
+import { RetryIcon, StopIcon } from '../icons/icons';
 import '../shared/shared.css';
 import './MessageBubble.css';
 
@@ -90,6 +91,7 @@ export function MessageBubble(props: MessageBubbleProps) {
         {streaming && (
           <div className="lumen-msg__actions">
             <button type="button" className="lumen-action lumen-action--neutral" onClick={isAgent ? props.onStop : undefined}>
+              <StopIcon />
               Stop<span className="lumen-visually-hidden"> response</span>
             </button>
           </div>
@@ -104,6 +106,7 @@ export function MessageBubble(props: MessageBubbleProps) {
               onClick={isAgent ? undefined : props.onRetry}
               aria-describedby={errorId}
             >
+              <RetryIcon />
               Retry
             </button>
           </div>

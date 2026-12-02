@@ -3,6 +3,7 @@ import { AgentAvatar } from '../MessageBubble/AgentAvatar';
 import { useAnnounce } from '../MessageList/announceContext';
 import { useAssistant } from '../assistant/assistantContext';
 import { CASE_COPY } from './content';
+import { CopyIcon } from '../icons/icons';
 import '../MessageBubble/MessageBubble.css';
 import '../shared/shared.css';
 import './CaseHandoff.css';
@@ -64,7 +65,8 @@ export function CaseHandoff({ caseNumber, email, timestamp }: CaseHandoffProps) 
                 {caseNumber}
               </strong>
             </p>
-            <button type="button" className="lumen-action lumen-action--neutral" onClick={copy}>
+            <button type="button" className="lumen-action lumen-action--neutral lumen-case__copy" onClick={copy}>
+              <CopyIcon />
               {copied ? CASE_COPY.copied : CASE_COPY.copy}
               <span className="lumen-visually-hidden"> case number</span>
             </button>

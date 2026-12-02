@@ -20,29 +20,29 @@
   font: inherit;
   font-size: var(--lumen-font-size-md); /* 16px also stops iOS zooming in on focus */
   line-height: var(--lumen-line-height-normal);
-  padding: var(--lumen-space-2) var(--lumen-space-3);
+  padding: var(--lumen-space-2) var(--lumen-space-4);
   color: var(--lumen-color-text);
-  background: var(--lumen-color-surface);
-  border: var(--lumen-border-width-thin) solid var(--lumen-color-border); /* 3.26:1 */
+  background: var(--lumen-color-paper);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-border-strong); /* 3.19 / 3.84 on paper: identifies the field */
   border-radius: var(--lumen-radius-lg);
   /* Grows up to 5 lines, then scrolls */
   max-height: calc(var(--lumen-font-size-md) * var(--lumen-line-height-normal) * 5 + 2 * var(--lumen-space-2) + 2 * var(--lumen-border-width-thin));
   overflow-y: auto;
 }
 
-/* Placeholder: muted 5.89:1 (browser default grey often fails contrast) */
+/* Placeholder: muted on paper 5.64 / 7.15 (browser default grey often fails contrast) */
 .lumen-input__field::placeholder {
   color: var(--lumen-color-muted);
   opacity: 1;
 }
 
 .lumen-input__field:focus-visible {
-  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-focus);
   outline-offset: 0;
-  border-color: var(--lumen-color-brand-navy);
+  border-color: var(--lumen-color-focus);
 }
 
-/* Send: white icon on navy 16.52:1, 40px target */
+/* Send: on-primary on primary 17.73 / 15.14, 40px target */
 .lumen-input__send {
   display: grid;
   place-items: center;
@@ -51,23 +51,23 @@
   height: var(--lumen-space-10);
   padding: 0;
   font-size: var(--lumen-font-size-md);
-  color: var(--lumen-color-on-brand-navy);
-  background: var(--lumen-color-brand-navy);
-  border: var(--lumen-border-width-thin) solid var(--lumen-color-brand-navy);
+  color: var(--lumen-color-on-primary);
+  background: var(--lumen-color-primary);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-primary);
   border-radius: var(--lumen-radius-pill);
   cursor: pointer;
 }
 
-/* Waiting / empty: outlined, muted icon. Still focusable so it can explain itself. */
+/* Waiting / empty: outlined, muted icon (6.05 / 6.63). Still focusable so it can explain itself. */
 .lumen-input__send[aria-disabled='true'] {
   color: var(--lumen-color-muted);
   background: var(--lumen-color-surface);
-  border-color: var(--lumen-color-border);
+  border-color: var(--lumen-color-border-strong);
   cursor: not-allowed;
 }
 
 .lumen-input__send:focus-visible {
-  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-focus);
   outline-offset: var(--lumen-border-width-thick);
 }
 

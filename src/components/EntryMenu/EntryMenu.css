@@ -1,4 +1,4 @@
-/* EntryMenu — uses only tokens from src/tokens.css. */
+/* EntryMenu — uses only tokens from src/tokens.css. Ratios: light / dark. */
 
 /* Reset the browser's default <dialog> box */
 .lumen-entry {
@@ -10,12 +10,12 @@
   background: var(--lumen-color-surface);
   color: var(--lumen-color-text);
   font-family: var(--lumen-font-family);
-  box-shadow: var(--lumen-shadow-overlay);
+  box-shadow: var(--lumen-shadow-floating);
 
   /* Desktop: small popover just above the launcher (48px + gap) */
   position: fixed;
   inset: auto var(--lumen-space-6) calc(var(--lumen-space-6) + var(--lumen-space-12) + var(--lumen-space-3)) auto;
-  width: min(360px, calc(100vw - 2 * var(--lumen-space-6)));
+  width: min(380px, calc(100vw - 2 * var(--lumen-space-6)));
   border-radius: var(--lumen-radius-xl);
 }
 
@@ -26,8 +26,8 @@
 
 .lumen-entry__inner {
   display: grid;
-  gap: var(--lumen-space-4);
-  padding: var(--lumen-space-5);
+  gap: var(--lumen-space-5);
+  padding: var(--lumen-space-6);
 }
 
 .lumen-entry__header {
@@ -41,10 +41,14 @@
 
 .lumen-entry__title {
   margin: 0;
+  font-family: var(--lumen-font-family-display);
   font-size: var(--lumen-font-size-xl);
+  font-weight: var(--lumen-font-weight-bold);
   line-height: var(--lumen-line-height-tight);
+  letter-spacing: -0.01em;
 }
 
+/* Muted on surface 6.05 / 6.63 */
 .lumen-entry__subtitle {
   margin: var(--lumen-space-1) 0 0;
   font-size: var(--lumen-font-size-sm);
@@ -60,50 +64,57 @@
   gap: var(--lumen-space-3);
 }
 
-/* Each option: icon + title + one-line description */
+/* Each option: a card with icon + title + one-line description.
+   Text buttons are identified by their text, so the line can be decorative;
+   hover strengthens it. Ink on paper 16.53 / 15.86. */
 .lumen-entry__option {
   width: 100%;
   display: flex;
   align-items: flex-start;
-  gap: var(--lumen-space-3);
-  padding: var(--lumen-space-3) var(--lumen-space-4);
+  gap: var(--lumen-space-4);
+  padding: var(--lumen-space-4);
   font: inherit;
   text-align: start;
   color: var(--lumen-color-text);
-  background: var(--lumen-color-surface);
-  border: var(--lumen-border-width-thin) solid var(--lumen-color-border); /* 3.26:1 */
+  background: var(--lumen-color-paper);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-border);
   border-radius: var(--lumen-radius-lg);
   cursor: pointer;
 }
 
 .lumen-entry__option:hover {
-  border-color: var(--lumen-color-text);
+  border-color: var(--lumen-color-border-strong);
 }
 
 .lumen-entry__option:focus-visible {
-  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-focus);
   outline-offset: var(--lumen-border-width-thick);
 }
 
-/* Icon tile in the assistant's own colour */
+/* Icon circle in the assistant's own colour */
 .lumen-entry__icon {
   display: grid;
   place-items: center;
   flex: none;
+  box-sizing: border-box;
   width: var(--lumen-space-10);
   height: var(--lumen-space-10);
-  border-radius: var(--lumen-radius-md);
+  border-radius: var(--lumen-radius-pill);
+  border: var(--lumen-border-width-thin) solid transparent;
   font-size: var(--lumen-font-size-md);
 }
 
+/* On accent 5.18 / 7.18 */
 .lumen-entry__option--sales .lumen-entry__icon {
   background: var(--lumen-color-assistant-sales);
   color: var(--lumen-color-on-assistant-sales);
 }
 
+/* 17.73 / 14.71; the line keeps the circle visible in dark */
 .lumen-entry__option--support .lumen-entry__icon {
   background: var(--lumen-color-assistant-support);
   color: var(--lumen-color-on-assistant-support);
+  border-color: var(--lumen-color-border);
 }
 
 .lumen-entry__text {
@@ -113,11 +124,13 @@
 }
 
 .lumen-entry__option-title {
+  font-family: var(--lumen-font-family-display);
   font-size: var(--lumen-font-size-md);
   font-weight: var(--lumen-font-weight-bold);
   line-height: var(--lumen-line-height-tight);
 }
 
+/* Muted on paper 5.64 / 7.15 */
 .lumen-entry__option-desc {
   font-size: var(--lumen-font-size-sm);
   line-height: var(--lumen-line-height-normal);
@@ -147,6 +160,6 @@
   }
 
   .lumen-entry__inner {
-    padding-bottom: calc(var(--lumen-space-5) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--lumen-space-6) + env(safe-area-inset-bottom));
   }
 }
