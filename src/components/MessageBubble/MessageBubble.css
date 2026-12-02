@@ -1,0 +1,152 @@
+/*
+ * MessageBubble — uses only tokens from src/tokens.css.
+ *
+ * Bubbles are <li> elements, so render them inside a list:
+ *   <ul className="lumen-message-list"> … </ul>
+ */
+
+.lumen-message-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--lumen-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-4);
+  background: var(--lumen-color-surface);
+  font-family: var(--lumen-font-family);
+}
+
+/* ---------- Row ---------- */
+
+.lumen-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--lumen-space-2);
+  font-family: var(--lumen-font-family);
+}
+
+.lumen-msg--customer {
+  justify-content: flex-end;
+}
+
+.lumen-msg--agent {
+  justify-content: flex-start;
+}
+
+/* Column holding bubble + meta + error. Max 75% of the chat column. */
+.lumen-msg__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lumen-space-1);
+  max-width: 75%;
+  min-width: 0; /* lets flex children shrink so long words can wrap */
+}
+
+.lumen-msg--customer .lumen-msg__body {
+  align-items: flex-end;
+}
+
+.lumen-msg--agent .lumen-msg__body {
+  align-items: flex-start;
+}
+
+/* ---------- Bubble ---------- */
+
+.lumen-msg__bubble {
+  max-width: 100%;
+  padding: var(--lumen-space-3) var(--lumen-space-4);
+  border-radius: var(--lumen-radius-lg);
+  font-size: var(--lumen-font-size-md);
+  line-height: var(--lumen-line-height-normal);
+  white-space: pre-wrap;      /* keep line breaks the author typed */
+  overflow-wrap: anywhere;    /* break long words / URLs instead of overflowing */
+  word-break: break-word;
+}
+
+.lumen-msg--customer .lumen-msg__bubble {
+  background: var(--lumen-color-brand-navy);
+  color: var(--lumen-color-on-brand-navy);
+  border-end-end-radius: var(--lumen-radius-sm); /* "tail" corner */
+}
+
+.lumen-msg--agent .lumen-msg__bubble {
+  background: var(--lumen-color-surface);
+  color: var(--lumen-color-text);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-border);
+  border-end-start-radius: var(--lumen-radius-sm);
+}
+
+/* ---------- Avatar ---------- */
+
+.lumen-msg__avatar {
+  flex: none;
+  width: var(--lumen-space-8);
+  height: var(--lumen-space-8);
+  border-radius: var(--lumen-radius-pill);
+  background: var(--lumen-color-brand-navy);
+  color: var(--lumen-color-on-brand-navy);
+  display: grid;
+  place-items: center;
+  font-size: var(--lumen-font-size-sm);
+  font-weight: var(--lumen-font-weight-bold);
+  line-height: 1;
+}
+
+/* ---------- Meta (timestamp + status) ---------- */
+
+.lumen-msg__meta {
+  display: flex;
+  gap: var(--lumen-space-2);
+  font-size: var(--lumen-font-size-xs);
+  line-height: var(--lumen-line-height-normal);
+  color: var(--lumen-color-muted);
+}
+
+/* ---------- Failed ---------- */
+
+.lumen-msg__error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--lumen-space-2);
+  font-size: var(--lumen-font-size-sm);
+  line-height: var(--lumen-line-height-normal);
+  color: var(--lumen-color-error);
+}
+
+.lumen-msg__retry {
+  font: inherit;
+  font-weight: var(--lumen-font-weight-bold);
+  color: var(--lumen-color-error);
+  background: var(--lumen-color-surface);
+  border: var(--lumen-border-width-thin) solid var(--lumen-color-error);
+  border-radius: var(--lumen-radius-md);
+  padding: var(--lumen-space-1) var(--lumen-space-3); /* ≥24px tall: WCAG 2.2 target size */
+  cursor: pointer;
+}
+
+.lumen-msg__retry:hover {
+  background: var(--lumen-color-error);
+  color: var(--lumen-color-on-status);
+}
+
+/* Visible focus ring for keyboard users only. Navy on white: 16.52:1 */
+.lumen-msg__retry:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-brand-navy);
+  outline-offset: var(--lumen-border-width-thick);
+}
+
+/* ---------- Screen-reader-only text ---------- */
+
+.lumen-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

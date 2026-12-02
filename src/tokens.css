@@ -75,4 +75,9 @@
   --lumen-radius-lg: 12px;
   --lumen-radius-xl: 16px;
   --lumen-radius-pill: 9999px;
+
+  /* ---------- Border width ---------- */
+
+  --lumen-border-width-thin: 1px;  /* outlines, dividers */
+  --lumen-border-width-thick: 2px; /* focus rings, emphasis */
 }
