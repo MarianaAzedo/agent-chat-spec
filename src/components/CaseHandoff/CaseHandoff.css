@@ -27,6 +27,10 @@
   display: grid;
   gap: var(--lumen-space-1);
   min-width: 0;
+  /* Full width, so Copy always sits below the number; the number sizes
+     itself to this width (see .lumen-case__value) */
+  container-type: inline-size;
+  flex: 1 1 100%;
 }
 
 /* Small mono label: muted on accent-soft 5.28 / 6.21 */
@@ -36,13 +40,16 @@
   color: var(--lumen-color-muted);
 }
 
-/* Ink on accent-soft 15.49 / 13.77 */
+/* Ink on accent-soft 15.49 / 13.77.
+   Never split across lines: a broken number is hard to read and copy by hand.
+   It shrinks from 24px to 20px when the block is narrow (about 320px screens),
+   which fits the 8-digit case numbers on one line. */
 .lumen-case__value {
   font-family: var(--lumen-font-family-mono);
-  font-size: var(--lumen-font-size-xl);
+  font-size: clamp(var(--lumen-font-size-lg), 16cqi, var(--lumen-font-size-xl));
+  white-space: nowrap;
   line-height: var(--lumen-line-height-tight);
   font-weight: var(--lumen-font-weight-medium);
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
 }
