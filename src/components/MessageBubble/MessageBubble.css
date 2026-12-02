@@ -132,3 +132,14 @@
   line-height: var(--lumen-line-height-normal);
   color: var(--lumen-color-error);
 }
+
+/* ---------- Links under an agent reply (e.g. "Pay online") ---------- */
+
+/* Own line under the text; wraps on narrow screens. Link style from shared.css. */
+.lumen-msg__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lumen-space-2) var(--lumen-space-4);
+  margin-top: var(--lumen-space-2);
+  white-space: normal;
+}

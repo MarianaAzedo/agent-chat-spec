@@ -3,13 +3,13 @@ import { expect, fireEvent, userEvent, within } from '@storybook/test';
 import { ChatWidget } from './ChatWidget';
 import { ASSISTANTS } from '../assistant/assistants';
 import { useScriptedAgent } from '../../demo/useScriptedAgent';
-import { SALES_SCRIPT, SUPPORT_SCRIPT } from '../../demo/scripts';
+import { createSalesAgent, createSupportAgent } from '../../demo/scripts';
 import { SampleSite } from '../../demo/SampleSite';
 
 /** The fictional Lumen website with the chat widget on it, wired to the demo agents. */
 function SamplePage() {
-  const sales = useScriptedAgent({ greeting: ASSISTANTS.sales.greeting, script: SALES_SCRIPT });
-  const support = useScriptedAgent({ greeting: ASSISTANTS.support.greeting, script: SUPPORT_SCRIPT });
+  const sales = useScriptedAgent({ greeting: ASSISTANTS.sales.greeting, createBrain: createSalesAgent });
+  const support = useScriptedAgent({ greeting: ASSISTANTS.support.greeting, createBrain: createSupportAgent });
 
   return (
     <SampleSite>

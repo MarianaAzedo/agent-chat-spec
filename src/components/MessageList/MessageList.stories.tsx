@@ -111,6 +111,24 @@ export const CaseHandoffState: Story = {
   },
 };
 
+/**
+ * The agent shows the last bill with one action: pay in the online account
+ * (a link, opens in a new tab). Card details are never asked for in the chat.
+ * Announced once: amount and due date.
+ */
+export const BillSummaryState: Story = {
+  name: 'Bill Summary',
+  decorators: [inColumn],
+  args: {
+    items: [
+      greeting,
+      { id: 'c1', type: 'message', author: 'customer', text: 'I want to pay my bill', timestamp: '10:42', status: 'sent' },
+      { id: 'b1', type: 'bill-summary', amount: '€84.20', period: '1 Nov to 30 Nov', dueDate: '15 January', payHref: '#pay-online', timestamp: '10:42' },
+      { id: 'a2', type: 'message', author: 'agent', text: 'Is there anything else I can help with?', timestamp: '10:42' },
+    ],
+  },
+};
+
 export const FailedMessage: Story = {
   decorators: [inColumn],
   args: { items: [greeting, { ...billQuestion, status: 'failed' }] },

@@ -7,6 +7,7 @@ import {
   ArrowUp,
   CircleAlert,
   Copy,
+  ExternalLink,
   Headphones,
   MessageCircle,
   RotateCcw,
@@ -37,3 +38,4 @@ export const CopyIcon = make(Copy);
 export const RetryIcon = make(RotateCcw);
 export const StopIcon = make(Square);
 export const AlertIcon = make(CircleAlert);
+export const ExternalLinkIcon = make(ExternalLink);

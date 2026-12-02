@@ -3,6 +3,7 @@ import { MessageBubble } from '../MessageBubble';
 import { TypingIndicator } from '../TypingIndicator/TypingIndicator';
 import { AgentError } from '../AgentError/AgentError';
 import { CaseHandoff } from '../CaseHandoff/CaseHandoff';
+import { BillSummary } from '../BillSummary/BillSummary';
 import { getAnnouncements, type ChatItem } from './announcements';
 import { AnnounceContext } from './announceContext';
 import { useAssistant } from '../assistant/assistantContext';
@@ -89,6 +90,17 @@ export function MessageList({
               return <AgentError key={item.id} contactHref={contactHref} onTryAgain={() => onTryAgain?.(item.id)} />;
             case 'case-handoff':
               return <CaseHandoff key={item.id} caseNumber={item.caseNumber} email={item.email} timestamp={item.timestamp} />;
+            case 'bill-summary':
+              return (
+                <BillSummary
+                  key={item.id}
+                  amount={item.amount}
+                  period={item.period}
+                  dueDate={item.dueDate}
+                  payHref={item.payHref}
+                  timestamp={item.timestamp}
+                />
+              );
             case 'message':
               return item.author === 'customer' ? (
                 <MessageBubble key={item.id} author="customer" timestamp={item.timestamp} status={item.status} onRetry={() => onRetry?.(item.id)}>
@@ -101,6 +113,7 @@ export function MessageList({
                   timestamp={item.timestamp}
                   streaming={item.streaming}
                   stopped={item.stopped}
+                  links={item.links}
                   onStop={() => onStop?.(item.id)}
                 >
                   {item.text}

@@ -20,7 +20,7 @@ import { Meta } from '@storybook/blocks';
 
 Short records of why the chat works the way it does: the decision, why, what it costs, and where it came from.
 
-Entries 1 to 7 come from real constraints in my work on production sales and service agents. Entries 8 to 14 were made for this project.
+Entries 1 to 7 come from real constraints in my work on production sales and service agents. Entries 8 to 15 were made for this project.
 
 ---
 
@@ -110,7 +110,7 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 
 ## 8. Who produces a state decides the component
 
-**Decision:** Things the agent says sit in the agent's row with its avatar (MessageBubble, CaseHandoff). States the chat window produces are separate components (TypingIndicator, AgentError).
+**Decision:** Things the agent says sit in the agent's row with its avatar (MessageBubble, CaseHandoff, BillSummary). States the chat window produces are separate components (TypingIndicator, AgentError).
 
 **Why:** It shows engineers where the data comes from, and explains why the error can have buttons when a clarifying question can't.
 
@@ -122,7 +122,7 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 
 ## 9. One polite live region; never announce streamed words
 
-**Decision:** MessageList owns one polite live region. It announces typing, finished agent messages, failures, stops, errors and cases. Streaming text is ignored until the message finishes.
+**Decision:** MessageList owns one polite live region. It announces typing, finished agent messages, failures, stops, errors, cases and bill summaries. Streaming text is ignored until the message finishes.
 
 **Why:** Reading word by word is unusable, and several live regions compete. We avoid `role="log"` because it would announce every text change.
 
@@ -189,3 +189,15 @@ Entries 1 to 7 come from real constraints in my work on production sales and ser
 **Trade-off:** Two behaviours to test, and the 640px breakpoint lives in both CSS and code.
 
 **Origin:** Accessibility best practice.
+
+---
+
+## 15. Action links are allowed, choice buttons are not
+
+**Decision:** The agent can offer one clear action that leaves the chat to complete a task, as a link: "Click to pay" on the bill summary, "Contact form", "Submit online". Choices inside the conversation stay in words, as in entry 1.
+
+**Why:** Leaving the chat to complete a task (pay, contact us) is a single clear action. Choices inside the conversation stay in natural language because the agent platform has no buttons.
+
+**Trade-off:** Two rules to explain: a pay link can look like a button, but never offers a choice. Payment always happens in the online account, so card details never enter the chat.
+
+**Origin:** Built for this project, consistent with entry 1.

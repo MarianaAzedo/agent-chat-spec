@@ -23,6 +23,7 @@ type CustomerProps = BaseProps & {
   streaming?: never;
   stopped?: never;
   onStop?: never;
+  links?: never;
 };
 
 type AgentProps = BaseProps & {
@@ -33,6 +34,12 @@ type AgentProps = BaseProps & {
   stopped?: boolean;
   /** Called when the person presses Stop while streaming */
   onStop?: () => void;
+  /**
+   * Links under the reply, e.g. "Pay online". Shown once the reply has
+   * finished, so they don't appear mid-sentence. Links only: things that go
+   * somewhere. Never use them for payment or personal details in the chat.
+   */
+  links?: { label: string; href: string }[];
   status?: never;
   onRetry?: never;
 };
@@ -63,6 +70,7 @@ export function MessageBubble(props: MessageBubbleProps) {
   const status = isAgent ? undefined : props.status;
   const streaming = isAgent ? props.streaming : false;
   const stopped = isAgent ? props.stopped && !props.streaming : false;
+  const links = isAgent && !streaming && !stopped ? (props.links ?? []) : [];
   const errorId = useId();
   const assistant = useAssistant();
   const authorLabel = isAgent ? `${assistant.name} said:` : 'You said:';
@@ -79,6 +87,15 @@ export function MessageBubble(props: MessageBubbleProps) {
         <div className="lumen-msg__bubble" aria-busy={streaming || undefined}>
           <span className="lumen-visually-hidden">{authorLabel} </span>
           {children}
+          {links.length > 0 && (
+            <span className="lumen-msg__links">
+              {links.map((link) => (
+                <a key={link.href} className="lumen-link" href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </span>
+          )}
         </div>
 
         {(time || statusText) && (

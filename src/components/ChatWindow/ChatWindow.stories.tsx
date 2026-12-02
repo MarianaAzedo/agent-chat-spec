@@ -3,7 +3,7 @@ import { fn } from '@storybook/test';
 import { ChatWindow } from './ChatWindow';
 import { ASSISTANTS, type ChoosableAssistantId } from '../assistant/assistants';
 import { useScriptedAgent } from '../../demo/useScriptedAgent';
-import { SALES_HISTORY, SALES_SCRIPT, SUPPORT_HISTORY, SUPPORT_SCRIPT } from '../../demo/scripts';
+import { SALES_HISTORY, SUPPORT_HISTORY, createSalesAgent, createSupportAgent } from '../../demo/scripts';
 import { SampleSite } from '../../demo/SampleSite';
 
 type Args = { assistant: ChoosableAssistantId; onClose: () => void };
@@ -13,7 +13,7 @@ function Demo({ assistant, onClose }: Args) {
   const sales = assistant === 'sales';
   const agent = useScriptedAgent({
     greeting: ASSISTANTS[assistant].greeting,
-    script: sales ? SALES_SCRIPT : SUPPORT_SCRIPT,
+    createBrain: sales ? createSalesAgent : createSupportAgent,
     history: sales ? SALES_HISTORY : SUPPORT_HISTORY,
   });
   return (

@@ -1,16 +1,21 @@
 import type { MessageStatus } from '../MessageBubble';
 import { caseHandoffText } from '../CaseHandoff/content';
+import { billSummaryText } from '../BillSummary/content';
 
 /* ------------------------------------------------------------------ */
 /* Data model: one entry per thing shown in the conversation           */
 /* ------------------------------------------------------------------ */
 
+/** A link shown under an agent reply, e.g. "Pay online". Links go somewhere; actions inside the chat stay out. */
+export type MessageLink = { label: string; href: string };
+
 export type ChatItem =
   | { id: string; type: 'message'; author: 'customer'; text: string; timestamp?: string; status?: MessageStatus }
-  | { id: string; type: 'message'; author: 'agent'; text: string; timestamp?: string; streaming?: boolean; stopped?: boolean }
+  | { id: string; type: 'message'; author: 'agent'; text: string; timestamp?: string; streaming?: boolean; stopped?: boolean; links?: MessageLink[] }
   | { id: string; type: 'typing' }
   | { id: string; type: 'agent-error' }
-  | { id: string; type: 'case-handoff'; caseNumber: string; email?: string; timestamp?: string };
+  | { id: string; type: 'case-handoff'; caseNumber: string; email?: string; timestamp?: string }
+  | { id: string; type: 'bill-summary'; amount: string; period: string; dueDate: string; payHref: string; timestamp?: string };
 
 /* ------------------------------------------------------------------ */
 /* What to announce: compare the previous items with the new ones      */
@@ -47,6 +52,11 @@ export function getAnnouncements(prev: ChatItem[], next: ChatItem[], assistant =
 
       case 'case-handoff':
         if (!old) out.push(ANNOUNCE.agentSaid(assistant, caseHandoffText(item.caseNumber, item.email)));
+        break;
+
+      case 'bill-summary':
+        // Once, when it appears: the amount and the due date
+        if (!old) out.push(ANNOUNCE.agentSaid(assistant, billSummaryText(item.amount, item.dueDate)));
         break;
 
       case 'message': {

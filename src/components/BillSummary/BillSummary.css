@@ -1,0 +1,96 @@
+/* BillSummary — uses only tokens from src/tokens.css. Ratios: light / dark.
+   Same shape as the case handoff: an accent-soft block for the key number. */
+
+.lumen-msg--agent .lumen-bill {
+  white-space: normal;
+  display: grid;
+  gap: var(--lumen-space-3);
+}
+
+.lumen-bill p,
+.lumen-bill dl,
+.lumen-bill dd {
+  margin: 0;
+}
+
+/* Ink on accent-soft 15.49 / 13.77 */
+.lumen-bill__summary {
+  display: grid;
+  gap: var(--lumen-space-3);
+  padding: var(--lumen-space-4);
+  border-radius: var(--lumen-radius-md);
+  background: var(--lumen-color-accent-soft);
+  color: var(--lumen-color-on-accent-soft);
+}
+
+.lumen-bill__amount-text {
+  display: grid;
+  gap: var(--lumen-space-1);
+}
+
+/* Muted on accent-soft 5.28 / 6.21 */
+.lumen-bill__label,
+.lumen-bill__details dt {
+  font-family: var(--lumen-font-family-mono);
+  font-size: var(--lumen-font-size-xs);
+  color: var(--lumen-color-muted);
+}
+
+.lumen-bill__amount {
+  font-family: var(--lumen-font-family-mono);
+  font-size: var(--lumen-font-size-2xl);
+  font-weight: var(--lumen-font-weight-medium);
+  line-height: var(--lumen-line-height-tight);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lumen-bill__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lumen-space-2) var(--lumen-space-6);
+}
+
+.lumen-bill__details dd {
+  font-size: var(--lumen-font-size-sm);
+  font-weight: var(--lumen-font-weight-bold);
+}
+
+/* Primary action, a link styled as a button: on-primary on primary 17.73 / 15.14.
+   48px tall, full width, so it's an easy target on touch screens. */
+.lumen-bill__pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lumen-space-2);
+  min-height: var(--lumen-space-12);
+  padding: var(--lumen-space-2) var(--lumen-space-5);
+  border-radius: var(--lumen-radius-pill);
+  background: var(--lumen-color-primary);
+  color: var(--lumen-color-on-primary);
+  white-space: nowrap;
+  font-family: var(--lumen-font-family-display);
+  font-weight: var(--lumen-font-weight-bold);
+  text-decoration: none;
+}
+
+.lumen-bill__pay:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lumen-bill__pay:focus-visible {
+  outline: var(--lumen-border-width-thick) solid var(--lumen-color-focus);
+  outline-offset: var(--lumen-border-width-thick);
+}
+
+.lumen-bill__pay .lumen-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Muted on surface 6.05 / 6.63 */
+.lumen-bill__safety {
+  font-size: var(--lumen-font-size-sm);
+  color: var(--lumen-color-muted);
+}

@@ -45,6 +45,20 @@ export function SampleSite({ children }: { children?: ReactNode }) {
           </a>
         </section>
 
+        {/* Demo hint, so people know what the fake assistants understand */}
+        <section className="sample-site__try" aria-labelledby="sample-try-title">
+          <h2 id="sample-try-title">What you can try</h2>
+          <p>Open the chat at the bottom right and type any of these, or ask in your own way.</p>
+          <ul>
+            <li>
+              <strong>Lumen Support:</strong> pay my bill, submit a meter reading, my bill is too high
+            </li>
+            <li>
+              <strong>Lumen Plans:</strong> compare plans, switch to Lumen, renew my contract
+            </li>
+          </ul>
+        </section>
+
         <section className="sample-site__plans" aria-labelledby="sample-plans-title">
           <h2 id="sample-plans-title">Our plans</h2>
           <ul>
