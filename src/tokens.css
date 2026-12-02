@@ -1,0 +1,78 @@
+/*
+ * Lumen Energy — design tokens
+ *
+ * Contrast ratios (WCAG 2.2) are noted next to each color.
+ * AA requires 4.5:1 for normal text, 3:1 for large text and UI outlines.
+ */
+
+:root {
+  /* ---------- Color ---------- */
+
+  /* Brand navy: primary brand fill. Pair with white text — 16.52:1 */
+  --lumen-color-brand-navy: #0b1f3a;
+  --lumen-color-on-brand-navy: #ffffff;
+
+  /* Accent (amber): fill only, never as text on white. Pair with navy text — 9.17:1 */
+  --lumen-color-accent: #f5b700;
+  --lumen-color-on-accent: #0b1f3a;
+
+  /* Surface: page / card background */
+  --lumen-color-surface: #ffffff;
+
+  /* Text: default body text on surface — 15.63:1 */
+  --lumen-color-text: #14243a;
+
+  /* Muted: secondary text on surface — 5.89:1 */
+  --lumen-color-muted: #5a6578;
+
+  /* Border: input & card outlines on surface — 3.26:1 (non-text, needs 3:1) */
+  --lumen-color-border: #858fa1;
+
+  /* Status: usable as text on surface, or as fill with white text */
+  --lumen-color-success: #1e7a46; /* 5.35:1 */
+  --lumen-color-error: #c0262d;   /* 5.90:1 */
+  --lumen-color-on-status: #ffffff;
+
+  /* ---------- Typography ---------- */
+
+  --lumen-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --lumen-font-weight-regular: 400;
+  --lumen-font-weight-medium: 500;
+  --lumen-font-weight-bold: 700;
+
+  /* Type scale: 16px base, ~1.25 ratio (major third), rounded to whole px */
+  --lumen-font-size-xs: 0.75rem;   /* 12px */
+  --lumen-font-size-sm: 0.875rem;  /* 14px */
+  --lumen-font-size-md: 1rem;      /* 16px — body */
+  --lumen-font-size-lg: 1.25rem;   /* 20px */
+  --lumen-font-size-xl: 1.5rem;    /* 24px */
+  --lumen-font-size-2xl: 2rem;     /* 32px */
+  --lumen-font-size-3xl: 2.5rem;   /* 40px */
+
+  --lumen-line-height-tight: 1.2;  /* headings */
+  --lumen-line-height-normal: 1.5; /* body */
+
+  /* ---------- Spacing (4px base) ---------- */
+
+  --lumen-space-0: 0;
+  --lumen-space-1: 0.25rem; /* 4px */
+  --lumen-space-2: 0.5rem;  /* 8px */
+  --lumen-space-3: 0.75rem; /* 12px */
+  --lumen-space-4: 1rem;    /* 16px */
+  --lumen-space-5: 1.25rem; /* 20px */
+  --lumen-space-6: 1.5rem;  /* 24px */
+  --lumen-space-8: 2rem;    /* 32px */
+  --lumen-space-10: 2.5rem; /* 40px */
+  --lumen-space-12: 3rem;   /* 48px */
+  --lumen-space-16: 4rem;   /* 64px */
+
+  /* ---------- Radius ---------- */
+
+  --lumen-radius-none: 0;
+  --lumen-radius-sm: 4px;
+  --lumen-radius-md: 8px;
+  --lumen-radius-lg: 12px;
+  --lumen-radius-xl: 16px;
+  --lumen-radius-pill: 9999px;
+}
