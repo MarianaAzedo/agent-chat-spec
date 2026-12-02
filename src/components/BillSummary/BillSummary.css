@@ -63,6 +63,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--lumen-space-2);
+  box-sizing: border-box; /* padding inside the 48px, not added to it */
   min-height: var(--lumen-space-12);
   padding: var(--lumen-space-2) var(--lumen-space-5);
   border-radius: var(--lumen-radius-pill);
